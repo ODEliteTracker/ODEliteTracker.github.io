@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Nothing can be loaded or sent from this page. The plan is after the # in the link, which browsers don't send to the website either -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<!-- Only map.js is loaded, and nothing can be sent from this page. The plan is after the # in the link, which browsers don't send to the website either -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Colony plan for OD Elite Tracker">
@@ -14,9 +14,10 @@
   :root { color-scheme: dark; --accent: #ff8c00; --line: #4a3412; --card: #1f1f1f; --text: #f0a34a; }
   * { box-sizing: border-box; }
   body { margin: 0; background: #121212; color: var(--text); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
+  main { max-width: 1160px; margin: 0 auto; padding: 32px 16px; }
   h1 { margin: 0; color: #fff; font-size: 28px; line-height: 1.25; overflow-wrap: anywhere; }
   .kind { margin: 0 0 4px; }
+  main > p, #help, #no-map { max-width: 760px; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 10px; }
   .actions > * { padding: 10px 18px; border: 1px solid var(--accent); border-radius: 4px; background: transparent; color: var(--accent); font: inherit; text-decoration: none; cursor: pointer; }
   .actions > .main { background: var(--accent); color: #121212; font-weight: 600; }
@@ -28,7 +29,18 @@
   th { border-top: 0; color: #fff; font-weight: 600; white-space: nowrap; }
   td small { display: block; font-size: 14px; }
   td.name { overflow-wrap: anywhere; }
-  .Built { color: #7fd17f; } .Building { color: #fff; }
+  /* The same colours as on the map */
+  .Built { color: #f0f0f0; } .Building { color: #f08a24; } .Planned { color: #4fb3e8; }
+  .map { margin-top: 24px; border-radius: 6px; overflow: hidden; background: #000; }
+  .map canvas { display: block; width: 100%; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 12px; background: var(--card); font-size: 14px; }
+  .bar .key { flex: 1; min-width: 220px; }
+  .bar button { min-width: 40px; height: 40px; padding: 0 12px; border: 1px solid var(--accent); border-radius: 4px; background: transparent; color: var(--accent); font: inherit; cursor: pointer; }
+  .bar button:hover { filter: brightness(1.2); }
+  .bar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .zoom { display: flex; gap: 8px; }
+  .picked { padding: 10px 12px; background: var(--card); border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  .picked strong { color: #fff; } .picked div { font-size: 14px; }
   a { color: #ffb75c; }
   [hidden] { display: none !important; }
 </style>
@@ -45,6 +57,21 @@
       <button id="copy" type="button">Copy share code</button>
     </div>
     <p id="help"></p>
+    <div id="map-box">
+      <div class="map">
+        <div><canvas id="map" role="img" aria-label="Map of the system. Everything built or planned is in the list below it."></canvas></div>
+        <div class="bar">
+          <span class="key"><span class="Built">White is built</span>, <span class="Building">orange is being built</span> and <span class="Planned">dashed blue is planned</span>. Pick a body to see more.</span>
+          <span class="zoom">
+            <button id="closer" type="button" aria-label="Zoom in">+</button>
+            <button id="further" type="button" aria-label="Zoom out">&minus;</button>
+            <button id="fit" type="button">Fit</button>
+          </span>
+        </div>
+        <div class="picked" id="picked" role="status" hidden></div>
+      </div>
+    </div>
+    <p id="no-map" hidden>There is no map in this link, usually because the plan is too big for it to fit. A share code or file from the app has room for it.</p>
     <div class="scroll" id="builds-box">
       <table>
         <thead><tr><th>#</th><th>Build</th><th>Body</th><th>Status</th></tr></thead>
@@ -54,6 +81,7 @@
   </div>
   <p>Don't have it? <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" rel="noopener">Get OD Elite Tracker</a>, a free companion app for Elite Dangerous.</p>
 </main>
+<script src="map.js"></script>
 <script>
 "use strict";
 // The link, share code and app link all have the same thing in them: JSON packed with zlib, then base 64
@@ -63,7 +91,7 @@ const MAX_LENGTH = 1024 * 1024, MAX_BUILDS = 500;
 const MAX_APP_LINK = 2000;
 const STATUS = { Planned: "Planned", Building: "Being built", Built: "Built" };
 const $ = id => document.getElementById(id);
-let reading = 0;
+let reading = 0, map = null;
 
 async function unpack(data) {
   const text = atob(data.replace(/-/g, "+").replace(/_/g, "/"));
@@ -100,6 +128,34 @@ function fail(title, text) {
   $("plan").hidden = true;
 }
 
+// Null when nothing is picked
+function showPicked(picked) {
+  const lines = (picked?.lines ?? []).map(text => {
+    const line = document.createElement("div");
+    line.textContent = text;
+    return line;
+  });
+  const title = document.createElement("strong");
+  title.textContent = picked?.name ?? "";
+  $("picked").replaceChildren(title, ...lines);
+  $("picked").hidden = !picked;
+}
+
+function showMap(plan, builds) {
+  $("map-box").hidden = false;
+  $("no-map").hidden = true;
+  showPicked(null);
+  try {
+    map ??= new SystemMap.View($("map"), showPicked);
+    if (map.show(SystemMap.read(plan, builds, clean))) return;
+  } catch (e) {
+    // The rest of the page is still of use
+    console.error(e);
+  }
+  $("map-box").hidden = true;
+  $("no-map").hidden = Array.isArray(plan.bodies);
+}
+
 function count(number, name) { return number + " " + name + (number === 1 ? "" : "s"); }
 
 async function show() {
@@ -132,7 +188,7 @@ async function show() {
   });
 
   const built = builds.filter(x => x.status === "Built").length;
-  const slots = new Set([...Object.keys(plan.orbitalSlots ?? {}), ...Object.keys(plan.surfaceSlots ?? {})]).size;
+  const slots = plan.closed === true ? 0 : new Set([...Object.keys(plan.orbitalSlots ?? {}), ...Object.keys(plan.surfaceSlots ?? {})]).size;
   $("system").textContent = system;
   document.title = system + " - colony plan";
   $("summary").textContent = [count(builds.length, "build"), built ? built + " already built" : "", slots ? "slots for " + (slots === 1 ? "1 body" : slots + " bodies") : ""].filter(Boolean).join(", ");
@@ -150,6 +206,7 @@ async function show() {
     ? "If nothing happens, copy the share code and paste it into Import in the Colony Planner. To use the button, tick \"Open plan links from the web page here\" there first."
     : "This plan is too big for a browser to open. Copy the share code, then paste it into Import in the Colony Planner.";
   $("plan").hidden = false;
+  showMap(plan, builds);
 }
 
 $("copy").addEventListener("click", async () => {
@@ -163,6 +220,9 @@ $("copy").addEventListener("click", async () => {
   }
   setTimeout(() => button.textContent = "Copy share code", 2000);
 });
+$("closer").addEventListener("click", () => map.zoom(1.6));
+$("further").addEventListener("click", () => map.zoom(1 / 1.6));
+$("fit").addEventListener("click", () => map.fit());
 addEventListener("hashchange", show);
 show();
 </script>
