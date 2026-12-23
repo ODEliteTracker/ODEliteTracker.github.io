@@ -41,6 +41,8 @@
   .zoom { display: flex; gap: 8px; }
   .picked { padding: 10px 12px; background: var(--card); border-top: 1px solid var(--line); overflow-wrap: anywhere; }
   .picked strong { color: #fff; } .picked div { font-size: 14px; }
+  footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+  footer p { max-width: 760px; margin: 0 0 8px; }
   a { color: #ffb75c; }
   [hidden] { display: none !important; }
 </style>
@@ -80,11 +82,15 @@
     </div>
   </div>
   <p>Don't have it? <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" rel="noopener">Get OD Elite Tracker</a>, a free companion app for Elite Dangerous.</p>
+  <footer>
+    <p>OD Elite Tracker is not affiliated with <a href="https://www.frontier.co.uk/" rel="noopener">Frontier Developments</a>, the developers of <a href="https://www.elitedangerous.com/" rel="noopener">Elite Dangerous</a>.</p>
+    <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
+  </footer>
 </main>
 <script src="map.js"></script>
 <script>
 "use strict";
-// The link, share code and app link all have the same thing in them: JSON packed with zlib, then base 64
+// The link, share code and app link all have the same thing in them: what expand reads, packed with zlib, then base 64
 const FORMAT = "ODEliteTracker colony plan", VERSION = 1;
 const MAX_LENGTH = 1024 * 1024, MAX_BUILDS = 500;
 // Windows browsers don't open app links that are longer than about this
@@ -94,19 +100,113 @@ const $ = id => document.getElementById(id);
 let reading = 0, map = null;
 
 async function unpack(data) {
-  const text = atob(data.replace(/-/g, "+").replace(/_/g, "/"));
-  const bytes = Uint8Array.from(text, c => c.charCodeAt(0));
+  const binary = atob(data.replace(/-/g, "+").replace(/_/g, "/"));
+  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
   const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate")).getReader();
   const decoder = new TextDecoder("utf-8", { fatal: true });
-  let json = "", length = 0;
+  let text = "", length = 0;
   for (;;) {
     const { done, value } = await reader.read();
-    if (done) return JSON.parse(json + decoder.decode());
+    if (done) return expand(text + decoder.decode());
     length += value.length;
     // A short link could unpack to gigabytes
     if (length > MAX_LENGTH) { reader.cancel(); throw new Error("too long"); }
-    json += decoder.decode(value, { stream: true });
+    text += decoder.decode(value, { stream: true });
   }
+}
+
+// Saved by where they are in these, which are the same as in the app's ColonyShare.Compact.cs
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+const STATUSES = ["Planned", "Building", "Built"];
+const RING_TYPES = ["Rocky", "Icy", "Metallic", "MetalRich"];
+const BODY_TYPES = [
+  "Barycentre", "Belt", "Star", "NeutronStar", "WhiteDwarf", "BlackHole", "MetalRich", "HighMetalContent", "Rocky", "RockyIce", "Icy", "EarthLike",
+  "WaterWorld", "AmmoniaWorld", "WaterGiant", "GasGiantWaterLife", "GasGiantAmmoniaLife", "GasGiantClass1", "GasGiantClass2", "GasGiantClass3",
+  "GasGiantClass4", "GasGiantClass5", "HeliumGasGiant",
+];
+const LINES = 27, MAX_BODIES = 1000, MAX_PARENTS = 30;
+
+// Each line has one property of every build or body. This turns them into the same as the app's plan files have
+function expand(text) {
+  // The first links had that in them
+  if (text.startsWith("{")) return JSON.parse(text);
+
+  const lines = text.split("\n");
+  if (!/^\d{1,9}$/.test(lines[0])) throw new Error("not a plan");
+  const version = +lines[0];
+  if (version !== VERSION) return { format: FORMAT, version, system: "?" };
+  if (lines.length !== LINES || lines[LINES - 1] !== ".") throw new Error("part is missing");
+
+  const number = value => value ? Number(value) : 0;
+  const slots = line => Object.fromEntries(line.split(",").filter(Boolean).map(x => x.split(":").map(Number)));
+  const bodies = expandBodies(lines, number);
+  const bodyNames = new Map(bodies.map(x => [x.id, x.name || "Star"]));
+
+  const kinds = lines[5].split("\t"), [kind, ids, names, places] = [lines[6].split(","), lines[8].split(","), lines[9].split("\t"), lines[10].split("\t")];
+  const builds = Array.from(lines[7].slice(0, MAX_BUILDS), (letter, i) => {
+    const status = LETTERS.indexOf(letter), bodyId = ids[i] ? Number(ids[i]) : undefined;
+    return {
+      build: kinds[kind[i] * 2], type: kinds[kind[i] * 2 + 1], status: STATUSES[status % STATUSES.length], guess: status >= STATUSES.length,
+      bodyId, body: places[i] || bodyNames.get(bodyId), name: names[i],
+    };
+  });
+
+  return {
+    format: FORMAT, version, system: lines[1], address: lines[2], reserves: lines[3], closed: lines[4] === "1", builds,
+    orbitalSlots: slots(lines[11]), surfaceSlots: slots(lines[12]), bodies: bodies.length ? bodies : undefined,
+  };
+}
+
+function expandBodies(lines, number) {
+  if (!lines[13]) return [];
+  const ids = lines[13].split(",").slice(0, MAX_BODIES);
+  const [parents, names, stars, rings] = [lines[14].split(","), lines[15].split("\t"), lines[17].split("\t"), lines[25].split(",")];
+  const [radius, mass, orbit, period, distance, temp, gravity] = [...lines.slice(19, 24), ...lines[24].split(";")].map(x => x.split(","));
+  const byId = new Map();
+  let id = 0;
+
+  const bodies = ids.map((step, i) => {
+    id += Number(step);
+    if (!byId.has(id)) byId.set(id, i);
+    const flags = LETTERS.indexOf(lines[18][i]);
+    return {
+      id, type: BODY_TYPES[LETTERS.indexOf(lines[16][i])], star: stars[i],
+      radius: number(radius[i]), mass: number(mass[i]), orbit: number(orbit[i]), period: number(period[i]), distance: number(distance[i]),
+      temp: number(temp[i]), gravity: number(gravity[i]),
+      landable: !!(flags & 1), atmosphere: !!(flags & 2), terraformable: !!(flags & 4), geo: !!(flags & 8), bio: !!(flags & 16), locked: !!(flags & 32),
+      rings: (rings[i] || "").split(" ").filter(Boolean).map(ring => {
+        const [inner, outer] = ring.slice(1).split("/");
+        return { type: RING_TYPES[LETTERS.indexOf(ring[0])], inner: number(inner), outer: number(outer) };
+      }),
+    };
+  });
+
+  // Only the nearest is there, unless the rest aren't the same as the parent's own
+  bodies.forEach((body, i) => {
+    const all = [];
+    for (let at = i; all.length <= MAX_PARENTS && parents[at];) {
+      if (parents[at][0] === "=") { all.push(parents[at].slice(1)); break; }
+      all.push(parents[at]);
+      at = byId.get(+parents[at].slice(1));
+    }
+    body.parents = all.join(" ");
+  });
+
+  // Those that start with this go after the name of what they orbit
+  const getName = i => {
+    const body = bodies[i];
+    if (body.name !== undefined) return body.name;
+    // First, in case something orbits itself
+    body.name = "";
+    let name = names[i] ?? "";
+    if (name[0] === "\u0001") {
+      const start = body.parents.split(" ").map(x => byId.get(x ? +x.slice(1) : -1)).filter(x => x !== undefined).map(getName).find(Boolean) ?? "";
+      name = start + " " + name.slice(1);
+    }
+    return body.name = clean(name);
+  };
+  bodies.forEach((_, i) => getName(i));
+  return bodies;
 }
 
 function clean(text) {
