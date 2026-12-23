@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing can be loaded or sent from this page. The plan is after the # in the link, which browsers don't send to the website either -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Colony plan for OD Elite Tracker">
+<meta property="og:description" content="See what is in this Elite Dangerous colony plan, then open it in OD Elite Tracker.">
+<title>Colony plan - OD Elite Tracker</title>
+<style>
+  :root { color-scheme: dark; --accent: #ff8c00; --line: #4a3412; --card: #1f1f1f; --text: #f0a34a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #121212; color: var(--text); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
+  h1 { margin: 0; color: #fff; font-size: 28px; line-height: 1.25; overflow-wrap: anywhere; }
+  .kind { margin: 0 0 4px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 10px; }
+  .actions > * { padding: 10px 18px; border: 1px solid var(--accent); border-radius: 4px; background: transparent; color: var(--accent); font: inherit; text-decoration: none; cursor: pointer; }
+  .actions > .main { background: var(--accent); color: #121212; font-weight: 600; }
+  .actions > :hover { filter: brightness(1.2); }
+  .actions > :focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .scroll { overflow-x: auto; background: var(--card); border-radius: 6px; margin-top: 24px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 8px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  th { border-top: 0; color: #fff; font-weight: 600; white-space: nowrap; }
+  td small { display: block; font-size: 14px; }
+  td.name { overflow-wrap: anywhere; }
+  .Built { color: #7fd17f; } .Building { color: #fff; }
+  a { color: #ffb75c; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kind">Colony plan for OD Elite Tracker</p>
+  <h1 id="system">Reading the plan</h1>
+  <p id="summary" role="status"></p>
+  <noscript><p>This page needs JavaScript to read the plan.</p></noscript>
+  <div id="plan" hidden>
+    <div class="actions">
+      <a id="open" class="main" href="#">Open in Elite Tracker</a>
+      <button id="copy" type="button">Copy share code</button>
+    </div>
+    <p id="help"></p>
+    <div class="scroll" id="builds-box">
+      <table>
+        <thead><tr><th>#</th><th>Build</th><th>Body</th><th>Status</th></tr></thead>
+        <tbody id="builds"></tbody>
+      </table>
+    </div>
+  </div>
+  <p>Don't have it? <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" rel="noopener">Get OD Elite Tracker</a>, a free companion app for Elite Dangerous.</p>
+</main>
+<script>
+"use strict";
+// The link, share code and app link all have the same thing in them: JSON packed with zlib, then base 64
+const FORMAT = "ODEliteTracker colony plan", VERSION = 1;
+const MAX_LENGTH = 1024 * 1024, MAX_BUILDS = 500;
+// Windows browsers don't open app links that are longer than about this
+const MAX_APP_LINK = 2000;
+const STATUS = { Planned: "Planned", Building: "Being built", Built: "Built" };
+const $ = id => document.getElementById(id);
+let reading = 0;
+
+async function unpack(data) {
+  const text = atob(data.replace(/-/g, "+").replace(/_/g, "/"));
+  const bytes = Uint8Array.from(text, c => c.charCodeAt(0));
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate")).getReader();
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let json = "", length = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return JSON.parse(json + decoder.decode());
+    length += value.length;
+    // A short link could unpack to gigabytes
+    if (length > MAX_LENGTH) { reader.cancel(); throw new Error("too long"); }
+    json += decoder.decode(value, { stream: true });
+  }
+}
+
+function clean(text) {
+  return typeof text === "string" ? text.replace(/[\u0000-\u001f\u007f-\u009f]/g, "").trim().slice(0, 80) : "";
+}
+
+// Everything in a plan is someone else's text, so it is only ever set as text and never as HTML
+function cell(row, text, className) {
+  const td = row.insertCell();
+  td.textContent = text;
+  if (className) td.className = className;
+  return td;
+}
+
+function fail(title, text) {
+  document.title = "Colony plan - OD Elite Tracker";
+  $("system").textContent = title;
+  $("summary").textContent = text;
+  $("plan").hidden = true;
+}
+
+function count(number, name) { return number + " " + name + (number === 1 ? "" : "s"); }
+
+async function show() {
+  const id = ++reading;
+  const data = location.hash.slice(1);
+  if (!data) return fail("No plan here", "The link should have a long code after the #. Copy all of it, then try again.");
+  if (typeof DecompressionStream === "undefined") return fail("This browser is too old", "Open the link in an up to date browser, or paste the whole link into Import in Elite Tracker's Colony Planner.");
+
+  let plan = null;
+  try {
+    if (/^[A-Za-z0-9_-]+$/.test(data)) plan = await unpack(data);
+  } catch { /* Shown below */ }
+  if (id !== reading) return;
+
+  const system = clean(plan?.system);
+  if (plan?.format !== FORMAT || !system) return fail("That plan can't be read", "Part of the link is missing or has changed. Copy all of it, then try again.");
+  if (plan.version !== VERSION) return fail("That plan is newer than this page", "Refresh the page, then try again.");
+
+  const builds = (Array.isArray(plan.builds) ? plan.builds : []).filter(x => x && typeof x === "object").slice(0, MAX_BUILDS);
+  const rows = builds.map((build, i) => {
+    const row = document.createElement("tr");
+    const status = Object.hasOwn(STATUS, build.status) ? build.status : "Planned";
+    const name = clean(build.name), type = clean(build.type) || "Unknown";
+    cell(row, i + 1);
+    const td = cell(row, name || type, "name");
+    if (name) td.appendChild(document.createElement("small")).textContent = type;
+    cell(row, clean(build.body) || "Unknown");
+    cell(row, STATUS[status], status);
+    return row;
+  });
+
+  const built = builds.filter(x => x.status === "Built").length;
+  const slots = new Set([...Object.keys(plan.orbitalSlots ?? {}), ...Object.keys(plan.surfaceSlots ?? {})]).size;
+  $("system").textContent = system;
+  document.title = system + " - colony plan";
+  $("summary").textContent = [count(builds.length, "build"), built ? built + " already built" : "", slots ? "slots for " + (slots === 1 ? "1 body" : slots + " bodies") : ""].filter(Boolean).join(", ");
+  $("builds").replaceChildren(...rows);
+  $("builds-box").hidden = rows.length === 0;
+
+  const link = "odet:plan?data=" + data;
+  const fits = link.length <= MAX_APP_LINK;
+  $("open").hidden = !fits;
+  $("open").href = fits ? link : "#";
+  $("copy").className = fits ? "" : "main";
+  $("copy").textContent = "Copy share code";
+  $("copy").dataset.code = "ODETPLAN" + VERSION + "-" + data.replace(/-/g, "+").replace(/_/g, "/") + ";";
+  $("help").textContent = fits
+    ? "If nothing happens, copy the share code and paste it into Import in the Colony Planner. To use the button, tick \"Open plan links from the web page here\" there first."
+    : "This plan is too big for a browser to open. Copy the share code, then paste it into Import in the Colony Planner.";
+  $("plan").hidden = false;
+}
+
+$("copy").addEventListener("click", async () => {
+  const button = $("copy");
+  try {
+    await navigator.clipboard.writeText(button.dataset.code);
+    button.textContent = "Copied";
+  } catch {
+    // Not allowed, so give them something to copy
+    prompt("Copy this share code", button.dataset.code);
+  }
+  setTimeout(() => button.textContent = "Copy share code", 2000);
+});
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
