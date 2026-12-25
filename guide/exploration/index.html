@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="How to use the Exploration view in OD Elite Tracker to find bodies worth mapping and life worth sampling in Elite Dangerous.">
+<meta property="og:title" content="Exploration guide - OD Elite Tracker">
+<meta property="og:description" content="How to use the Exploration view in OD Elite Tracker to find bodies worth mapping and life worth sampling in Elite Dangerous.">
+<title>Exploration guide - OD Elite Tracker</title>
+<link rel="icon" href="../../img/logo.png">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a class="home" href="../../index.html"><img src="../../img/logo.png" alt="">OD Elite Tracker</a>
+    <a href="../../guide/getting-started/index.html">Getting started</a>
+    <a href="../../index.html#guides" aria-current="page">Guides</a>
+    <a href="../../translations/index.html">Translations</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" data-download>Download</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker">GitHub</a>
+  </nav>
+</header>
+<main>
+<h1>Exploration</h1>
+<p class="lead">Shows which bodies are worth mapping, what life to expect on them, how much data you have to sell, and everything you have found so far.</p>
+<figure>
+  <a href="../../img/exploration.png"><img src="../../img/exploration.png" width="1920" height="1000" alt="The whole Exploration view"></a>
+  <figcaption>The bodies in this system, the life on them, details of the selected body and your route.</figcaption>
+</figure>
+
+<h2>Try this first</h2>
+<ol>
+  <li><strong>Jump to a new system</strong> and use the discovery scanner. Bodies appear as they are found.</li>
+  <li><strong>Look for the bright yellow rows.</strong> Those are worth the time to map.</li>
+  <li><strong>Map one.</strong> Its row turns blue, and the total goes up.</li>
+</ol>
+
+<h2>Bodies</h2>
+<figure>
+  <a href="../../img/x-bodies.png"><img src="../../img/x-bodies.png" width="1240" height="396" alt="Bodies in the current system with their atmosphere, gravity, distance and value" loading="lazy"></a>
+  <figcaption>Blue rows are mapped. The icons show first discoveries, landable bodies, signals and more.</figcaption>
+</figure>
+<p>These are the colours, for the bodies and for the systems on your route:</p>
+<figure>
+  <a href="../../img/x-guide.png"><img src="../../img/x-guide.png" width="930" height="570" alt="The guide to row colours from the Carto Options tab" loading="lazy"></a>
+  <figcaption>This guide is in the app too, in the Carto Options tab.</figcaption>
+</figure>
+<p>What counts as worth mapping is up to you. Set the lowest value and the longest distance under <strong>Worth Mapping Values</strong> in <strong>Carto Options</strong>.</p>
+
+<h2>Exobiology</h2>
+<figure>
+  <a href="../../img/x-exo.png"><img src="../../img/x-exo.png" width="1240" height="310" alt="Life on two bodies, with two species sampled on each" loading="lazy"></a>
+  <figcaption>Blue ones are sampled. The rest are what else could be there.</figcaption>
+</figure>
+<p>Before you land, the app works out what could live on a body from its temperature, atmosphere and so on. As you scan and sample, the guesses are replaced by what is really there.</p>
+<div class="scroll"><table>
+  <tr><th>Range</th><td>How far to go before the next sample counts.</td></tr>
+  <tr><th>Three squares</th><td>Your three samples.</td></tr>
+  <tr><th>Value</th><td>What it sells for.</td></tr>
+</table></div>
+<p>In <strong>Exo Options</strong> you can hide the guesses, hide life below a value, and choose which finds to be told about.</p>
+
+<h2>Route</h2>
+<figure>
+  <a href="../../img/x-route.png"><img src="../../img/x-route.png" width="600" height="265" alt="A route of eight systems" loading="lazy"></a>
+  <figcaption>The coloured bar shows if you can scoop fuel there. Green is yes, and blue is a neutron star.</figcaption>
+</figure>
+<p>Plot a route in the game and it is listed here, with what Spansh knows about each system.</p>
+
+<h2>Data to sell</h2>
+<figure>
+  <a href="../../img/x-unsold.png"><img src="../../img/x-unsold.png" width="1920" height="1000" alt="The Carto Data tab, with one system to sell" loading="lazy"></a>
+  <figcaption>Everything that would be lost if your ship were destroyed.</figcaption>
+</figure>
+<p><strong>Carto Data</strong> and <strong>Exo Data</strong> list what you haven’t sold, what you have, and what you lost. If a system was sold but is still listed, use <strong>Add To Ignore List</strong>.</p>
+
+<h2 id="checklist">Exobiology checklist</h2>
+<figure>
+  <a href="../../img/x-checklist.png"><img src="../../img/x-checklist.png" width="1920" height="1000" alt="Every genus and species, with the ones found picked out in blue" loading="lazy"></a>
+  <figcaption>Two of the thirteen kinds of Tubus Cavas found. The map shows which regions it lives in.</figcaption>
+</figure>
+<p>Under <strong>Exo Data</strong>, <strong>Checklist</strong> has every species in the game and how many of its colours you have found. Choose a <strong>Region</strong> to see only what lives there, or select a species to see where to look for it. It can be opened in a window of its own too.</p>
+
+<h2 id="statistics">Statistics</h2>
+<p>Adds up what you have found, for all time, for today, or for an expedition.</p>
+<figure>
+  <a href="../../img/x-stats.png"><img src="../../img/x-stats.png" width="1920" height="1000" alt="The Statistics tab, with totals at the top and tables of planets, stars, life and regions" loading="lazy"></a>
+  <figcaption>Select a row, such as Water World, to list where each one is.</figcaption>
+</figure>
+<div class="scroll"><table>
+  <tr><th>From, To</th><td>Set these to when an expedition started and ended. Leave <strong>Now</strong> ticked to keep counting as you go.</td></tr>
+  <tr><th>Planets, Stars, Biology</th><td>How many of each, and how many you were the first to find.</td></tr>
+  <tr><th>Regions</th><td>Where in the galaxy you have been.</td></tr>
+  <tr><th>Notable</th><td>The finds worth remembering.</td></tr>
+  <tr><th>Records</th><td>The biggest, hottest, heaviest and so on.</td></tr>
+  <tr><th>Codex</th><td>Your codex entries.</td></tr>
+</table></div>
+<div class="note">Bodies you only know about from a nav beacon aren’t counted, as you didn’t scan them. The game has only said who was first to log a species since 29 September 2025, so earlier ones can’t be counted as firsts.</div>
+
+<h2 id="bookmarks">Bookmarks</h2>
+<figure>
+  <a href="../../img/x-bookmarks.png"><img src="../../img/x-bookmarks.png" width="1920" height="1000" alt="The Bookmarks tab, with notes for a system and two places on one of its moons" loading="lazy"></a>
+  <figcaption>Notes for the system, and places on its bodies.</figcaption>
+</figure>
+<ol>
+  <li><strong>Select Add Current System</strong>, and write a note if you like.</li>
+  <li><strong>Add a place</strong> by choosing a body and entering its latitude and longitude.</li>
+  <li><strong>Select Save Changes.</strong></li>
+</ol>
+<p>The <a href="../compass-radar/index.html">compass</a> can lead you back to any place you save. The arrows at the top right import and export your bookmarks, to share them or keep a copy.</p>
+
+<h2 id="boxel-map">Boxel map</h2>
+<p>The galaxy is divided into cubes called boxels, and a system’s name says which one it is in. This maps the one you are in, so you can visit every system there without missing any.</p>
+<figure>
+  <a href="../../img/x-boxel.png"><img src="../../img/x-boxel.png" width="1920" height="1000" alt="A cube with the visited systems inside it and lines for the route taken" loading="lazy"></a>
+  <figcaption>37 of the 63 systems visited so far. Green is where you are.</figcaption>
+</figure>
+<div class="scroll"><table>
+  <tr><th>Moving around</th><td>Drag to turn it and scroll to zoom. <strong>2D</strong> flattens it.</td></tr>
+  <tr><th>Survey</th><td>How many of its systems you have been to.</td></tr>
+  <tr><th>Show Neighbour Boxels</th><td>Adds the ones around it.</td></tr>
+  <tr><th>Heat Map</th><td>Colours the boxels by how many stars they have, or how much of each you have visited.</td></tr>
+  <tr><th>Y-Slice Filter</th><td>Shows one thin layer at a time, for when it is too crowded.</td></tr>
+  <tr><th>Auto Copy</th><td>Copies the nearest system you haven’t visited, ready to paste into the galaxy map.</td></tr>
+</table></div>
+<p>Systems you haven’t visited come from Spansh. It can be opened in a window of its own, for a second monitor.</p>
+
+<h2>Options</h2>
+<div class="scroll"><table>
+  <tr><th>Carto Options</th><td>The layout, which columns to show, units, filters, and which bodies to be told about, such as landable ones with rings.</td></tr>
+  <tr><th>Exo Options</th><td>The same for exobiology.</td></tr>
+</table></div>
+</main>
+<footer>
+  <p>The screenshots use a made-up commander with made-up missions, stations and factions.</p>
+  <p>OD Elite Tracker is not affiliated with Frontier Developments, the developers of Elite Dangerous.</p>
+  <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
+</footer>
+<script src="../../js/download.js"></script>
+</body>
+</html>

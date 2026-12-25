@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="How to use the Massacre Missions view in OD Elite Tracker to build and finish pirate massacre stacks in Elite Dangerous.">
+<meta property="og:title" content="Massacre missions guide - OD Elite Tracker">
+<meta property="og:description" content="How to use the Massacre Missions view in OD Elite Tracker to build and finish pirate massacre stacks in Elite Dangerous.">
+<title>Massacre missions guide - OD Elite Tracker</title>
+<link rel="icon" href="../../img/logo.png">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a class="home" href="../../index.html"><img src="../../img/logo.png" alt="">OD Elite Tracker</a>
+    <a href="../../guide/getting-started/index.html">Getting started</a>
+    <a href="../../index.html#guides" aria-current="page">Guides</a>
+    <a href="../../translations/index.html">Translations</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" data-download>Download</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker">GitHub</a>
+  </nav>
+</header>
+<main>
+<h1>Massacre missions</h1>
+<p class="lead">Keeps track of your pirate massacre missions, and shows how well they stack.</p>
+<figure>
+  <a href="../../img/massacre.png"><img src="../../img/massacre.png" width="1920" height="1000" alt="The whole Massacre Missions view"></a>
+  <figcaption>Missions at the top, totals for the pirates you are hunting at the bottom left, and your stacks at the bottom right.</figcaption>
+</figure>
+
+<h2>How stacking works</h2>
+<p>A kill counts for one mission from <strong>each</strong> faction that wants those pirates dead. Take missions from five factions against the same pirates and every kill counts five times. Two missions from the <strong>same</strong> faction are done one after the other.</p>
+<p>So the kills you need are those of the faction asking for the most. The idea is to have plenty of factions, all asking for about the same number.</p>
+
+<h2>Try this first</h2>
+<ol>
+  <li><strong>Accept some pirate massacre missions</strong> against the same pirate faction. They appear as you take them.</li>
+  <li><strong>Look at Diff</strong> in the stacks table. The faction with the biggest number has the most room, so look for its missions next.</li>
+  <li><strong>Go hunting.</strong> Kills are counted as the bounties come in.</li>
+  <li><strong>Hand in the highlighted missions.</strong> Those are finished.</li>
+</ol>
+
+<h2>Missions</h2>
+<figure>
+  <a href="../../img/m-missions.png"><img src="../../img/m-missions.png" width="1430" height="270" alt="Ten missions from five factions, with four of them highlighted as finished" loading="lazy"></a>
+  <figcaption>The brighter rows are ready to hand in. A blue icon under Wing means the mission can be shared.</figcaption>
+</figure>
+<p><strong>Mission Sorting</strong> at the bottom changes the order. Missions you have handed in move to <strong>Completed Missions</strong>.</p>
+
+<h2>Stacks</h2>
+<figure>
+  <a href="../../img/m-stacks.png"><img src="../../img/m-stacks.png" width="1080" height="140" alt="The stacks table, with a row for each of five factions" loading="lazy"></a>
+  <figcaption>One row for each faction that gave you missions.</figcaption>
+</figure>
+<div class="scroll"><table>
+  <tr><th>Kills</th><td>Kills that faction wants in all.</td></tr>
+  <tr><th>Rem</th><td>How many of those are left.</td></tr>
+  <tr><th>Diff</th><td>How far it is below the biggest stack. Here Calder &amp; Finch Logistics is 15 behind, so another 15 kills from them would pay without any extra hunting.</td></tr>
+  <tr><th>Count</th><td>How many missions are in the stack.</td></tr>
+  <tr><th>Reward</th><td>What the stack pays.</td></tr>
+</table></div>
+<p>Tick <strong>Hide Completed Stacks</strong> to leave only those with kills to go.</p>
+
+<h2>Totals</h2>
+<figure>
+  <a href="../../img/m-info.png"><img src="../../img/m-info.png" width="760" height="225" alt="Totals for the pirate faction being hunted" loading="lazy"></a>
+  <figcaption>52 kills do the work of 224.</figcaption>
+</figure>
+<div class="scroll"><table>
+  <tr><th>Kill Count</th><td>Kills you need to finish everything, which is the biggest stack.</td></tr>
+  <tr><th>Total Kills</th><td>Kills all the missions ask for, added together.</td></tr>
+  <tr><th>Kill Ratio</th><td>Total Kills divided by Kill Count. At 4.31, each kill counts for a little over four missions. Higher is better.</td></tr>
+  <tr><th>Kills To Next Mission Completion</th><td>How soon the next mission could be finished.</td></tr>
+  <tr><th>Shareable Value</th><td>The part of the reward that comes from missions you can share with a wing.</td></tr>
+  <tr><th>Current Turn In Value</th><td>What you would be paid for the finished ones.</td></tr>
+</table></div>
+
+<h2>Squadron boost</h2>
+<p>If your squadron has the mission reward perk, <strong>Squadron Boost</strong> at the top right shows the rewards with it included. Choose <strong>Primary Perk</strong> if it applies to every mission, or <strong>Faction Perk</strong> if it is only for those from your squadron’s faction.</p>
+</main>
+<footer>
+  <p>The screenshots use a made-up commander with made-up missions, stations and factions.</p>
+  <p>OD Elite Tracker is not affiliated with Frontier Developments, the developers of Elite Dangerous.</p>
+  <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
+</footer>
+<script src="../../js/download.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Download the text of OD Elite Tracker to correct a translation or add a new language.">
+<meta property="og:title" content="Translations - OD Elite Tracker">
+<meta property="og:description" content="Download the text of OD Elite Tracker to correct a translation or add a new language.">
+<title>Translations - OD Elite Tracker</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a class="home" href="../index.html"><img src="../img/logo.png" alt="">OD Elite Tracker</a>
+    <a href="../guide/getting-started/index.html">Getting started</a>
+    <a href="../index.html#guides">Guides</a>
+    <a href="../translations/index.html" aria-current="page">Translations</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" data-download>Download</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker">GitHub</a>
+  </nav>
+</header>
+<main>
+<h1>Translations</h1>
+<p class="lead">Help put OD Elite Tracker into your language. You only need a spreadsheet, and even a few corrections are useful.</p>
+<div class="actions">
+  <a class="main" href="../guide/translating/index.html">Read the step-by-step guide</a>
+</div>
+<div class="note">The translations were first written by an AI, so expect some odd wording and terms the game calls something else.</div>
+
+<h2 id="languages">Correct a language</h2>
+<ul class="cards">
+  <li><h3>German</h3><p lang="de">Deutsch</p><p><a href="ODEliteTracker-German.xlsx" download>Spreadsheet</a> or <a href="de.json" download>app file</a></p></li>
+  <li><h3>French</h3><p lang="fr">Français</p><p><a href="ODEliteTracker-French.xlsx" download>Spreadsheet</a> or <a href="fr.json" download>app file</a></p></li>
+  <li><h3>Spanish</h3><p lang="es">Español</p><p><a href="ODEliteTracker-Spanish.xlsx" download>Spreadsheet</a> or <a href="es.json" download>app file</a></p></li>
+  <li><h3>Brazilian Portuguese</h3><p lang="pt-BR">Português (Brasil)</p><p><a href="ODEliteTracker-Brazilian-Portuguese.xlsx" download>Spreadsheet</a> or <a href="pt-BR.json" download>app file</a></p></li>
+  <li><h3>Russian</h3><p lang="ru">Русский</p><p><a href="ODEliteTracker-Russian.xlsx" download>Spreadsheet</a> or <a href="ru.json" download>app file</a></p></li>
+</ul>
+
+<h2 id="new">Add a new language</h2>
+<div class="actions">
+  <a href="ODEliteTracker-New-language.xlsx" download>Blank spreadsheet</a>
+  <a href="new-language.json" download>Blank app file</a>
+</div>
+<p>Use the spreadsheet unless you are used to editing JSON files. Both have the same text.</p>
+
+<h2 id="convert">Turn your spreadsheet into an app file</h2>
+<p>The app can’t read a spreadsheet, so this makes a file it can. It also checks for mistakes. Your spreadsheet stays on your computer.</p>
+<div class="actions">
+  <label class="file">Choose your spreadsheet<input id="sheet" type="file" accept=".xlsx"></label>
+  <a id="save" class="main" href="#convert" hidden>Save the app file</a>
+</div>
+<p id="result" role="status"></p>
+<ul id="problems"></ul>
+<noscript><p>This part needs JavaScript.</p></noscript>
+<p>Next, <a href="../guide/translating/index.html#test">try it in the app</a>.</p>
+</main>
+<footer>
+  <p>The screenshots use a made-up commander with made-up missions, stations and factions.</p>
+  <p>OD Elite Tracker is not affiliated with Frontier Developments, the developers of Elite Dangerous.</p>
+  <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
+</footer>
+<script src="../js/download.js"></script>
+<script src="convert.js"></script>
+</body>
+</html>

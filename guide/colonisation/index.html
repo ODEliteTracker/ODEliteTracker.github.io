@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="How to use the Colonisation view in OD Elite Tracker to finish construction depots in Elite Dangerous.">
+<meta property="og:title" content="Colonisation guide - OD Elite Tracker">
+<meta property="og:description" content="How to use the Colonisation view in OD Elite Tracker to finish construction depots in Elite Dangerous.">
+<title>Colonisation guide - OD Elite Tracker</title>
+<link rel="icon" href="../../img/logo.png">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a class="home" href="../../index.html"><img src="../../img/logo.png" alt="">OD Elite Tracker</a>
+    <a href="../../guide/getting-started/index.html">Getting started</a>
+    <a href="../../index.html#guides" aria-current="page">Guides</a>
+    <a href="../../translations/index.html">Translations</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" data-download>Download</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker">GitHub</a>
+  </nav>
+</header>
+<main>
+<h1>Colonisation</h1>
+<p class="lead">Shows what every construction depot still needs, what you already have on your carrier, and which of it the station in front of you sells.</p>
+<figure>
+  <a href="../../img/colonisation.png"><img src="../../img/colonisation.png" width="1920" height="1000" alt="The whole Colonisation view"></a>
+  <figcaption>Depots and your ship on the left, the chosen depot at the top right, and the current station’s market below it.</figcaption>
+</figure>
+
+<h2>Try this first</h2>
+<ol>
+  <li><strong>Dock at a construction depot.</strong> The game only says what a depot needs while you are docked there, so this is what puts it in the list.</li>
+  <li><strong>Select it</strong> under <strong>Active</strong>. The table shows what is left to deliver.</li>
+  <li><strong>Dock at a station and open its commodities market.</strong> <strong>Station Market</strong> then lists only the goods your depot needs, with how many it has.</li>
+  <li><strong>Haul it back.</strong> The numbers go down as you deliver, and anything finished drops off the list.</li>
+</ol>
+
+<h2>The depot list</h2>
+<figure>
+  <a href="../../img/c-depots.png"><img src="../../img/c-depots.png" width="410" height="540" alt="Four construction depots, with the third one selected" loading="lazy"></a>
+  <figcaption>The bar on the left marks the one you have selected.</figcaption>
+</figure>
+<div class="scroll"><table>
+  <tr><th>Active</th><td>The depots you are working on.</td></tr>
+  <tr><th>Inactive</th><td>Depots you have put aside with <strong>Set Inactive</strong>, so they are out of the way.</td></tr>
+  <tr><th>Your Systems</th><td>The systems you have claimed, and what has been built in each.</td></tr>
+  <tr><th>Resource</th><td>Opens when you select a commodity, and lists where you have bought it before.</td></tr>
+</table></div>
+
+<h2>Selected depot</h2>
+<figure>
+  <a href="../../img/c-selected.png"><img src="../../img/c-selected.png" width="1425" height="460" alt="The materials needed for Halloran Gateway" loading="lazy"></a>
+  <figcaption>21,038 t to go, or 16 trips in a ship that carries 1,320 t.</figcaption>
+</figure>
+<div class="scroll"><table>
+  <tr><th>Previously Purchased From</th><td>Somewhere you have bought it before.</td></tr>
+  <tr><th>Carrier Stock</th><td>How much is on the carrier chosen under <strong>Carrier Selection</strong>, which can be yours or your squadron’s.</td></tr>
+  <tr><th>Carrier Diff</th><td>Your carrier’s stock less what is still needed. <strong>-958</strong> means you are 958 t short, and <strong>188</strong> means you have 188 t more than you need.</td></tr>
+  <tr><th>Remaining</th><td>What the depot is still waiting for.</td></tr>
+  <tr><th>Estimated Trips</th><td>Full loads in your current ship for everything that remains.</td></tr>
+</table></div>
+<p>The buttons at the top right open the list as an overlay to use over the game, and add the depot to your shopping list. <strong>Create Post</strong> copies the list, ready to paste into Discord.</p>
+
+<h2>Station market</h2>
+<figure>
+  <a href="../../img/c-market.png"><img src="../../img/c-market.png" width="1425" height="285" alt="The goods Quarrel Foundry sells that the depot needs" loading="lazy"></a>
+  <figcaption>Only what you need is shown, so there is no scrolling through the rest of the market.</figcaption>
+</figure>
+<p>Found a good supplier? <strong>Watchlist Add/Remove</strong> keeps the station in the <strong>Market Watchlist</strong> tab, so you can check it again from anywhere. What it shows is from the last time the app saw that market.</p>
+
+<h2>Shopping list</h2>
+<p>For when you are filling several depots at once. Add each one with the trolley button and their needs are added together.</p>
+<figure>
+  <a href="../../img/c-shopping.png"><img src="../../img/c-shopping.png" width="1425" height="600" alt="A shopping list for two depots" loading="lazy"></a>
+  <figcaption>Two depots, one list.</figcaption>
+</figure>
+
+<h2>The other tabs</h2>
+<div class="scroll"><table>
+  <tr><th>Build Totals</th><td>What any type of build needs, before you commit to it.</td></tr>
+  <tr><th>Build Wishlist</th><td>Add up the materials for several builds you haven’t started.</td></tr>
+  <tr><th>Build Stats</th><td>What each type costs and gives, such as construction points, security and standard of living.</td></tr>
+  <tr><th>Construction Totals</th><td>How much you have hauled, by period and by system.</td></tr>
+  <tr><th>Route Planner</th><td>Plan the systems to claim on the way to somewhere further than one claim can reach.</td></tr>
+  <tr><th>Route Finder</th><td>Finds a chain of systems to get you there.</td></tr>
+</table></div>
+<figure>
+  <a href="../../img/c-stats.png"><img src="../../img/c-stats.png" width="1425" height="600" alt="The Build Stats tab" loading="lazy"></a>
+  <figcaption>Build Stats. Use the filters to see only the types you are choosing between.</figcaption>
+</figure>
+
+<h2>Tips</h2>
+<ul>
+  <li>If other commanders are delivering too, dock at the depot again to bring your numbers up to date.</li>
+  <li>If your carrier’s stock looks wrong, <a href="../getting-started/index.html">link your Frontier account</a>. Without it the app only knows about cargo it has seen you move.</li>
+</ul>
+</main>
+<footer>
+  <p>The screenshots use a made-up commander with made-up missions, stations and factions.</p>
+  <p>OD Elite Tracker is not affiliated with Frontier Developments, the developers of Elite Dangerous.</p>
+  <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
+</footer>
+<script src="../../js/download.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="How to correct a translation of OD Elite Tracker or add a language, try it in the app and send it in.">
+<meta property="og:title" content="Translating guide - OD Elite Tracker">
+<meta property="og:description" content="How to correct a translation of OD Elite Tracker or add a language, try it in the app and send it in.">
+<title>Translating guide - OD Elite Tracker</title>
+<link rel="icon" href="../../img/logo.png">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a class="home" href="../../index.html"><img src="../../img/logo.png" alt="">OD Elite Tracker</a>
+    <a href="../../guide/getting-started/index.html">Getting started</a>
+    <a href="../../index.html#guides" aria-current="page">Guides</a>
+    <a href="../../translations/index.html">Translations</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" data-download>Download</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker">GitHub</a>
+  </nav>
+</header>
+<main>
+<h1>Translating the app</h1>
+<p class="lead">How to correct a language or add a new one, see it in the app, and send it in. You don’t need to know any programming.</p>
+<ul>
+  <li><a href="#correct">Correct a language</a></li>
+  <li><a href="#new">Add a new language</a></li>
+  <li><a href="#good">What makes a good translation</a></li>
+  <li><a href="#test">Try it in the app</a></li>
+  <li><a href="#send">Send it in</a></li>
+</ul>
+<p>You need something that opens Excel files, such as Excel, Google Sheets or LibreOffice. To try your work in the app you need version 2 or later.</p>
+<div class="note">Planning to do a lot? <a href="https://github.com/WarmedxMints/ODEliteTracker/issues/new?title=Translation">Open an issue on GitHub</a> first and say which language, so that two people don’t do the same work.</div>
+
+<h2 id="correct">Correct a language</h2>
+<ol>
+  <li><strong>Download the spreadsheet</strong> for your language from the <a href="../../translations/index.html#languages">Translations page</a>.</li>
+  <li><strong>Read the Start here sheet.</strong> It also explains the short words used in column headings.</li>
+  <li><strong>Do the Key terms sheet first.</strong> These are the words used most.</li>
+  <li><strong>Go through the All texts sheet.</strong> It has every text in the app, with the English and the translation side by side. Use the filter on the first column to do one part of the app at a time.</li>
+  <li><strong>Write better text in the yellow Your correction column.</strong> Leave it empty where the translation is fine.</li>
+  <li><strong>Save it as an Excel file (.xlsx).</strong> In Google Sheets, use File, Download, Microsoft Excel.</li>
+</ol>
+<p>Do as much or as little as you like. Use the Comment column if you aren’t sure about something. Please don’t change the English column, as that is how each text is found again.</p>
+<p>A key term is only changed where it is the whole text, such as a button or a heading. Correct it in longer sentences on the All texts sheet too.</p>
+
+<h2 id="new">Add a new language</h2>
+<ol>
+  <li><strong>Download the <a href="../../translations/index.html#new">blank spreadsheet</a>.</strong></li>
+  <li><strong>Fill in the About sheet.</strong> It asks for three things:
+<div class="scroll"><table>
+  <tr><th>Your language</th><td>Its name in the language itself, such as <strong>Italiano</strong>. This is what people pick in Settings.</td></tr>
+  <tr><th>Its short code</th><td>Such as <strong>it</strong> for Italian, <strong>pl</strong> for Polish or <strong>zh-CN</strong> for Simplified Chinese.</td></tr>
+  <tr><th>Your name</th><td>Optional. It is kept in the language file, which anyone can read.</td></tr>
+</table></div></li>
+  <li><strong>Do the Key terms sheet first,</strong> so that you use the same words everywhere.</li>
+  <li><strong>Fill in Your translation on the All texts sheet.</strong> The parts of the app you use most are a good place to start.</li>
+  <li><strong>Save it as an Excel file (.xlsx).</strong></li>
+</ol>
+<p>It doesn’t have to be finished. Anything you leave empty is shown in English.</p>
+<div class="note">The app hasn’t been made for languages that read from right to left, such as Arabic and Hebrew. Please <a href="https://github.com/WarmedxMints/ODEliteTracker/issues/new?title=Translation">ask first</a> if yours is one of them.</div>
+
+<h2 id="good">What makes a good translation</h2>
+<ul>
+  <li><strong>Use the game’s words</strong> if it has your language, or the English ones if that is what players really say.</li>
+  <li><strong>Keep it short.</strong> Most of it is buttons, tabs and column headings with little room. A shorter word is better than a perfect long one.</li>
+  <li><strong>Leave names in English:</strong> ships, modules, commodities and materials. Units such as ly, ls, cr and t stay too.</li>
+</ul>
+<h3>Curly brackets</h3>
+<p>Some texts have a number in curly brackets. The app puts something there, such as a distance or a name. Keep exactly what is in the brackets, but you can move it to where your language needs it.</p>
+<div class="scroll"><table>
+  <tr><th>English</th><td>{0:N0} of {1:N0} delivered</td></tr>
+  <tr><th>Good</th><td>{0:N0} von {1:N0} geliefert</td></tr>
+  <tr><th>Wrong</th><td>{0} von 1 geliefert</td></tr>
+</table></div>
+<h3>Languages with more than one plural</h3>
+<p>Some languages, such as Russian and Polish, have one form for a few things and another for many. Write both with a | between them, and the few first. For example, <strong>{0} системы|{0} систем</strong>.</p>
+
+<h2 id="test">Try it in the app</h2>
+<p>This shows you what fits and what reads well where it is used. Nobody else sees it, and it is easy to undo.</p>
+<h3>1. Make an app file</h3>
+<p>Choose your spreadsheet under <a href="../../translations/index.html#convert">Turn your spreadsheet into an app file</a>, then select <strong>Save the app file</strong>. If it lists any problems, correct those in the spreadsheet and choose it again.</p>
+<h3>2. Put it where the app looks</h3>
+<ol>
+  <li>Press <strong>Windows + R</strong>, type <strong>%LocalAppData%\ODEliteTracker</strong> and select <strong>OK</strong>. A folder opens.</li>
+  <li>Make a folder in it called <strong>Languages</strong>, if there isn’t one.</li>
+  <li>Move the file you saved, such as <strong>de.json</strong>, into that folder.</li>
+</ol>
+<div class="note">Leave the other files in the ODEliteTracker folder alone. They are your settings and history.</div>
+<h3>3. Choose the language</h3>
+<ol>
+  <li>Close the app and start it again. It only looks for language files when it starts.</li>
+  <li>Open <strong>Settings</strong>, the cog at the bottom left, and choose your language under <strong>Language</strong>.</li>
+</ol>
+<figure>
+  <a href="../../img/th-settings.png"><img src="../../img/th-settings.png" width="262" height="430" alt="The Theme settings, with lists for palette, language and font, and four text sizes"></a>
+  <figcaption>Language is at the top right of Settings. A new language is in the same list.</figcaption>
+</figure>
+<p>If the app already has that language, your file is used instead of its own.</p>
+<h3>4. Look around</h3>
+<ul>
+  <li><strong>Open the views you use most,</strong> with every tab in them, and any overlays.</li>
+  <li><strong>Look for text that is very small or ends in dots.</strong> It was too long, so try a shorter word. Point at it to see all of it.</li>
+  <li><strong>Look for English.</strong> Names from the game stay in English, and so does anything you left empty.</li>
+  <li><strong>If letters look like they are from another font,</strong> the one you chose doesn’t have them. Settings says which is used instead.</li>
+</ul>
+<h3>5. Make changes</h3>
+<p>Change the spreadsheet, make the app file again, and put it over the old one. If the browser calls it something like <strong>de (1).json</strong>, delete the old file from the Languages folder. Then restart the app.</p>
+<h3>If your language isn’t there</h3>
+<div class="scroll"><table>
+  <tr><th>It isn’t in the list</th><td>Check that the file is in the <strong>Languages</strong> folder and ends in <strong>.json</strong>, and that you restarted the app.</td></tr>
+  <tr><th>It still isn’t</th><td>The app couldn’t read the file. <strong>App Log</strong> on the <a href="../history/index.html">History</a> page says why.</td></tr>
+  <tr><th>The old text is still there</th><td>There may be two files for the same language. Keep only the newest.</td></tr>
+  <tr><th>Some of it is English</th><td>Those texts are empty, or the numbers in curly brackets are wrong.</td></tr>
+</table></div>
+<h3>When you have finished</h3>
+<p>Once your work is in a new version of the app, delete your file from the Languages folder. Otherwise you will keep seeing yours, without later corrections.</p>
+
+<h2 id="send">Send it in</h2>
+<p>This is done on GitHub, where the app is kept. You need a free account, and what you send can be seen by everyone.</p>
+<ol>
+  <li><a href="https://github.com/WarmedxMints/ODEliteTracker/issues/new?title=Translation">Open a new issue</a>, and sign in if it asks.</li>
+  <li>Add the language to the title, such as <strong>Translation: German</strong>.</li>
+  <li>Say what you did, such as “corrected all the colonisation texts”, and whether you tried it in the app.</li>
+  <li>Drag your spreadsheet into the box and wait for its name to appear. If GitHub won’t take it, put it in a zip file first.</li>
+  <li>Select the button to create the issue.</li>
+</ol>
+<p>Send the spreadsheet rather than the app file, as it has your comments and shows what you changed. If you only have an app file, that is fine too.</p>
+<p>Any questions about your work are asked on the same page, and GitHub emails you about them. It then goes into a later version of the app for everyone.</p>
+
+<h2 id="json">For people who like JSON</h2>
+<p>You can skip the spreadsheet and edit the app file. Download it from the <a href="../../translations/index.html">Translations page</a>, change the text on the right of each line, and leave the English on the left as it is. For a new language, fill in <strong>code</strong> and <strong>name</strong> at the top. Save it as UTF-8.</p>
+</main>
+<footer>
+  <p>The screenshots use a made-up commander with made-up missions, stations and factions.</p>
+  <p>OD Elite Tracker is not affiliated with Frontier Developments, the developers of Elite Dangerous.</p>
+  <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
+</footer>
+<script src="../../js/download.js"></script>
+</body>
+</html>

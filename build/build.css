@@ -1,0 +1,19 @@
+/* Only for the ship build page. The rest is in css/site.css */
+.kind { margin: 0 0 4px; color: var(--text); }
+h1 { overflow-wrap: anywhere; }
+.actions button { padding: 10px 18px; border: 1px solid var(--accent); border-radius: 4px; background: transparent; color: var(--accent); font: inherit; cursor: pointer; }
+.actions button.main { background: var(--accent); color: #121212; font-weight: 600; }
+.actions button:hover { filter: brightness(1.2); }
+.actions button:focus-visible, .actions a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 24px 0; }
+#figures div { padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+#figures dt { color: var(--text); font-size: 14px; }
+#figures dd { margin: 0; color: #fff; font-size: 20px; font-weight: 600; }
+#groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 0 20px; align-items: start; }
+#groups h2 { margin-top: 20px; }
+#groups .scroll { margin: 8px 0 0; }
+#groups th { width: 130px; }
+td small { display: block; color: var(--text); font-size: 14px; }
+.off { opacity: .6; }
+[hidden] { display: none !important; }
+@media (max-width: 600px) { #groups th { width: 104px; } #figures { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } }

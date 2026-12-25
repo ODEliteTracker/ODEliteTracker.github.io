@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Install OD Elite Tracker, set up your first views and link your Frontier account.">
+<meta property="og:title" content="Getting started - OD Elite Tracker">
+<meta property="og:description" content="Install OD Elite Tracker, set up your first views and link your Frontier account.">
+<title>Getting started - OD Elite Tracker</title>
+<link rel="icon" href="../../img/logo.png">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a class="home" href="../../index.html"><img src="../../img/logo.png" alt="">OD Elite Tracker</a>
+    <a href="../../guide/getting-started/index.html" aria-current="page">Getting started</a>
+    <a href="../../index.html#guides">Guides</a>
+    <a href="../../translations/index.html">Translations</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" data-download>Download</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker">GitHub</a>
+  </nav>
+</header>
+<main>
+<h1>Getting started</h1>
+<p class="lead">From download to your first view.</p>
+
+<h2>1. Download it</h2>
+<div class="actions">
+  <a class="main" href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" data-download>Download the installer</a>
+  <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest">All downloads on GitHub</a>
+</div>
+<p>There are two downloads, and both are the same app.</p>
+<div class="scroll"><table>
+  <tr><th>Installer</th><td>The file ending in <strong>.exe</strong>, and the smaller download. It needs two .NET 10 runtimes from Microsoft, and installs them if they are missing.</td></tr>
+  <tr><th>Self-contained</th><td>The file ending in <strong>_SelfContained.zip</strong>. It is larger but needs nothing else. Unzip it to a folder of its own and run <strong>ODEliteTracker.exe</strong>.</td></tr>
+</table></div>
+<p>There is no Linux version, but the app can be run through Proton. Use the self-contained download for that.</p>
+
+<h2>2. Start it for the first time</h2>
+<p>It looks for the game’s journal files in their usual folder and reads them. The first time can take a while if you have years of them.</p>
+<p>It then asks whether to share data with the <strong>Elite Dangerous Data Network (EDDN)</strong>. That is how sites such as Inara, EDSM and Spansh stay up to date. It covers markets, outfitting, shipyards and exploration, without your credits or cargo. You can change your answer in Settings.</p>
+<div class="note">Are your journals somewhere else? Open <strong>Settings</strong>, the cog at the bottom left, and use <strong>Change Logs Folder</strong>.</div>
+
+<h2 id="updating">Updating from version 1</h2>
+<p>Run the new installer over the old version. Your settings, commanders and history are kept.</p>
+<div class="note">Version 2 changes the app’s database, and version 1 can’t open it afterwards. If you may want to go back, close the app and copy the <strong>%LocalAppData%\ODEliteTracker</strong> folder somewhere safe first.</div>
+
+<h2>3. Add the views you want</h2>
+<ol>
+  <li>Select <strong>+</strong> at the top of the menu on the left.</li>
+  <li>Under <strong>Add View</strong>, select each view you want. Its button appears in the menu.</li>
+  <li>Use <strong>Move Button Up</strong> and <strong>Move Button Down</strong> to put them in the order you like.</li>
+</ol>
+<p>The list icon next to <strong>+</strong> opens the menu out to show the name of each button.</p>
+<p>You can also change the <a href="../themes/index.html">colours, language and size of the text</a>.</p>
+
+<h2>4. Link your Frontier account</h2>
+<p>This is optional, and most of the app works without it. The journal doesn’t say everything, and this lets the app ask Frontier for the rest, such as what is really on your carrier.</p>
+<ol>
+  <li>Open <strong>Settings</strong> and find <strong>CAPI</strong>.</li>
+  <li>Select <strong>Log In</strong>. Your browser opens Frontier’s own page to sign in, so the app never sees your password.</li>
+</ol>
+
+<h2 id="edsm-inara">5. Send your journal to EDSM and Inara</h2>
+<p>This is optional too. If you have an account on <strong>EDSM</strong> or <strong>Inara</strong>, the app can keep it up to date as you play.</p>
+<ol>
+  <li>Get your API key from your account settings on that site.</li>
+  <li>Open <strong>Settings</strong> in the app, choose your commander, and tick <strong>Use EDSM</strong> or <strong>Use Inara</strong>.</li>
+  <li>Enter your commander name on that site and the key, then select <strong>Verify EDSM</strong> or <strong>Verify Inara</strong>.</li>
+  <li>Select <strong>Save Changes</strong>.</li>
+</ol>
+<div class="note">If another app already sends your journal to the same site, turn it off in one of them.</div>
+
+<h3>What you did before</h3>
+<figure>
+  <a href="../../img/edsm.png"><img src="../../img/edsm.png" width="510" height="410" alt="The Send to EDSM window, with buttons to send everything, the last 24 hours, from a date, or nothing"></a>
+  <figcaption>How many events each choice would send is in brackets.</figcaption>
+</figure>
+<p><strong>EDSM:</strong> if more than 2,500 events are waiting, the app asks what to do with them. If another app has already sent them, choose <strong>EDSM Is Up to Date, Send Nothing</strong>. Use <strong>Send History</strong> in Settings to open this window yourself.</p>
+<p><strong>Inara:</strong> the app sends up to the last 28 days. To send all your ships with their loadouts, and your stored modules, select <strong>Send Ships</strong> in Settings. If it says the journal has no list of your ships, open a shipyard in the game first.</p>
+
+<h2>If you lose the window</h2>
+<p>Press <strong>Ctrl + R</strong> to put it back in the middle of your main monitor, at its normal size. The app has to be the window you are using, so if you can’t see it, choose it with Alt + Tab first.</p>
+<p>You can also right-click the app’s icon by the Windows clock and select <strong>Reset Window Position</strong>.</p>
+
+<h2>Where next</h2>
+<ul>
+  <li><a href="../colonisation/index.html">Colonisation</a></li>
+  <li><a href="../massacre-missions/index.html">Massacre missions</a></li>
+  <li><a href="../overlays/index.html">Overlays</a>, to use it over the game</li>
+  <li><a href="../../index.html#guides">All the guides</a></li>
+</ul>
+</main>
+<footer>
+  <p>The screenshots use a made-up commander with made-up missions, stations and factions.</p>
+  <p>OD Elite Tracker is not affiliated with Frontier Developments, the developers of Elite Dangerous.</p>
+  <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
+</footer>
+<script src="../../js/download.js"></script>
+</body>
+</html>

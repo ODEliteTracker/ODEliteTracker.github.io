@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing can be sent from this page. The build is after the # in the link, which browsers don't send to the website either -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Ship build for OD Elite Tracker">
+<meta property="og:description" content="See the modules and engineering in this Elite Dangerous ship build, then open it in OD Elite Tracker.">
+<title>Ship build - OD Elite Tracker</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="build.css">
+</head>
+<body>
+<main>
+  <p class="kind">Ship build for OD Elite Tracker</p>
+  <h1 id="name">Reading the build</h1>
+  <p id="summary" role="status"></p>
+  <noscript><p>This page needs JavaScript to read the build.</p></noscript>
+  <div id="build" hidden>
+    <div class="actions">
+      <a id="open" class="main" href="#">Open in Elite Tracker</a>
+      <button id="copy" type="button">Copy link</button>
+    </div>
+    <p id="help"></p>
+    <dl id="figures"></dl>
+    <div id="groups"></div>
+  </div>
+  <p>Don't have it? <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" rel="noopener">Get OD Elite Tracker</a>, a free companion app for Elite Dangerous. <a href="../guide/engineering/index.html">See what its ship editor can do</a>.</p>
+</main>
+<footer>
+  <p>OD Elite Tracker is not affiliated with <a href="https://www.frontier.co.uk/" rel="noopener">Frontier Developments</a>, the developers of <a href="https://www.elitedangerous.com/" rel="noopener">Elite Dangerous</a>. Ship and module data is from <a href="https://edsy.org/" rel="noopener">EDSY</a>.</p>
+  <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
+</footer>
+<script src="names.js"></script>
+<script src="build.js"></script>
+</body>
+</html>
