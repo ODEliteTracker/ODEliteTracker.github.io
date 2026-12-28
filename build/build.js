@@ -1,5 +1,5 @@
 "use strict";
-// The link has a Loadout like the game's journal has, packed with zlib, then base 64. The app reads the same thing
+// The link, or what our server has for a short one, is a Loadout like the game's journal has, packed with zlib, then base 64. The app reads the same thing
 const MAX_LENGTH = 1024 * 1024, MAX_MODULES = 200;
 // Windows browsers don't open app links that are longer than about this
 const MAX_APP_LINK = 2000;
@@ -138,9 +138,13 @@ function showModules(modules) {
 
 async function show() {
   const id = ++reading;
-  const data = location.hash.slice(1);
-  if (!data) return fail("No build here", "The link should have a long code after the #. Copy all of it, then try again.");
+  const hash = location.hash.slice(1);
+  if (!hash) return fail("No build here", "The link should have a code after the #. Copy all of it, then try again.");
   if (typeof DecompressionStream === "undefined") return fail("This browser is too old", "Open the link in an up to date browser, or copy the whole link and use Import Build in Elite Tracker's ship editor.");
+
+  const { data, id: shortId, title, text } = await getShared("build", hash);
+  if (id !== reading) return;
+  if (!data) return fail(title, text);
 
   let build = null;
   try {
@@ -162,7 +166,9 @@ async function show() {
   showFigures(build.Figures);
   showModules(modules);
 
-  const link = "odet://import?data=" + data;
+  // Every version opens the long one, so it is only used without its data when it has to be
+  let link = "odet://import?data=" + data;
+  if (link.length > MAX_APP_LINK && shortId) link = "odet://import?s=" + shortId;
   const fits = link.length <= MAX_APP_LINK;
   $("open").hidden = !fits;
   $("open").href = fits ? link : "#";

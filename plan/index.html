@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Only map.js, stats.js and the font are loaded, and all that is sent is a page view count without the plan. The plan is after the # in the link, which browsers don't send to the website either -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
+<!-- Only map.js, shared.js, stats.js and the font are loaded, and all that is sent is a page view count without the plan. The plan, or its ID on our server for a short link, is after the # in the link, which browsers don't send to the website either -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src https://api.warmedxmints.co.uk https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Colony plan for OD Elite Tracker">
@@ -90,6 +90,7 @@
   </footer>
 </main>
 <script src="../js/stats.js"></script>
+<script src="../js/shared.js"></script>
 <script src="map.js"></script>
 <script>
 "use strict";
@@ -266,9 +267,13 @@ function count(number, name) { return number + " " + name + (number === 1 ? "" :
 
 async function show() {
   const id = ++reading;
-  const data = location.hash.slice(1);
-  if (!data) return fail("No plan here", "The link should have a long code after the #. Copy all of it, then try again.");
+  const hash = location.hash.slice(1);
+  if (!hash) return fail("No plan here", "The link should have a code after the #. Copy all of it, then try again.");
   if (typeof DecompressionStream === "undefined") return fail("This browser is too old", "Open the link in an up to date browser, or paste the whole link into Import in Elite Tracker's Colony Planner.");
+
+  const { data, id: shortId, title, text } = await getShared("plan", hash);
+  if (id !== reading) return;
+  if (!data) return fail(title, text);
 
   let plan = null;
   try {
@@ -301,7 +306,9 @@ async function show() {
   $("builds").replaceChildren(...rows);
   $("builds-box").hidden = rows.length === 0;
 
-  const link = "odet:plan?data=" + data;
+  // Every version opens the long one, so it is only used without its data when it has to be
+  let link = "odet:plan?data=" + data;
+  if (link.length > MAX_APP_LINK && shortId) link = "odet:plan?s=" + shortId;
   const fits = link.length <= MAX_APP_LINK;
   $("open").hidden = !fits;
   $("open").href = fits ? link : "#";
