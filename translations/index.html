@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self' https://api.warmedxmints.co.uk https://raw.githubusercontent.com https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Download the text of OD Elite Tracker to correct a translation or add a new language.">
 <meta property="og:title" content="Translations - OD Elite Tracker">
 <meta property="og:description" content="Download the text of OD Elite Tracker to correct a translation or add a new language.">
@@ -66,6 +66,21 @@
 <ul id="problems"></ul>
 <noscript><p>This part needs JavaScript.</p></noscript>
 <p>Next, <a href="../guide/translating/index.html#test">try it in the app</a>.</p>
+
+<h2 id="send-yours">Send it in</h2>
+<p>When you are happy with it, send your spreadsheet from here. It goes to the developer of the app, and nobody else sees it. It doesn’t have to be finished.</p>
+<div class="actions">
+  <label class="file">Choose your finished spreadsheet<input id="finished" type="file" accept=".xlsx"></label>
+</div>
+<p id="sent" role="status"></p>
+<div id="details" class="form" hidden>
+  <label for="sender">Your Discord name, if you would like a reply (optional)</label>
+  <input id="sender" type="text" maxlength="60" autocomplete="off">
+  <label for="note">Anything to say about it (optional)</label>
+  <textarea id="note" rows="4" maxlength="1000"></textarea>
+  <button id="send" type="button">Send</button>
+</div>
+<p>You can also <a href="https://github.com/WarmedxMints/ODEliteTracker/issues/new?title=Translation">send it on GitHub</a>, where anyone can see it.</p>
 </main>
 <footer>
   <p>The screenshots use a made-up commander with made-up missions, stations and factions.</p>

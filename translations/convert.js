@@ -1,10 +1,11 @@
 "use strict";
 // Turns a translator's spreadsheet into a language file for the app, or moves their work into the newest spreadsheet.
-// It is all done here, and nothing is sent anywhere.
+// That is all done here. Nothing is sent anywhere until the Send button is used, and then only that spreadsheet.
 // Does the same as the script that puts the spreadsheets into the app, so what is tried is what goes in.
 (function () {
   const CODES = { "German": "de", "French": "fr", "Spanish": "es", "Brazilian Portuguese": "pt-BR", "Russian": "ru" };
   const MAX_SIZE = 20 * 1024 * 1024, MAX_PROBLEMS = 100;
+  const SEND_TO = "https://api.warmedxmints.co.uk/v1/translations", MAX_SENT = 2 * 1024 * 1024;
   const ENDING = /( ?:|\.\.\.|\?)$/;
   const $ = id => document.getElementById(id);
 
@@ -151,6 +152,7 @@
 
   async function convert(file) {
     let { sheets, code, isNew } = await readSpreadsheet(file);
+    const label = Object.keys(CODES).find(x => CODES[x] === code) ?? "New language";
     const answers = getAnswers(sheets);
     if (!answers.size) throw new Problem("Nothing is filled in yet. Write in the yellow column of the spreadsheet, save it, then choose it again.");
 
@@ -177,7 +179,7 @@
       if (language.texts[english]) filled++;
     }
     const lost = [...answers].filter(([key]) => !used.has(key)).map(([, x]) => x.english);
-    return { code, language, changed, filled, total: Object.keys(language.texts).length, isNew, wrong: [...wrong], lost };
+    return { code, label, language, changed, filled, total: Object.keys(language.texts).length, isNew, wrong: [...wrong], lost };
   }
 
   // ---- The newest spreadsheet, with what was written in an older one
@@ -294,12 +296,69 @@
     return {
       blob: new Blob([JSON.stringify(made.language, null, 2)], { type: "application/json" }),
       filename: made.code + ".json",
-      text: `${file.name} is ready. ` + (made.isNew ? `${made.filled} of ${made.total} texts are translated.` : `${count(made.changed, "text is", "texts are")} different from what the app has now.`),
+      text: `${file.name} is ready. ` + describe(made),
       problems: [
         ...made.wrong.map(x => "Left as it was, as the numbers in curly brackets or the | aren’t the same as in the English: " + x),
         ...made.lost.map(x => "Not used, as the app doesn’t have this English text. Was it changed? " + x),
       ],
     };
+  });
+
+  const describe = made => made.isNew ? `${made.filled} of ${made.total} texts are translated.` : `${count(made.changed, "text is", "texts are")} different from what the app has now.`;
+
+  // ---- Sending it in
+  let ready = null, choosing = 0;
+
+  $("finished").addEventListener("change", async () => {
+    const file = $("finished").files[0], id = ++choosing;
+    $("finished").value = "";
+    if (!file) return;
+    ready = null;
+    $("details").hidden = true;
+    $("sent").textContent = "Reading " + file.name;
+    try {
+      if (typeof DecompressionStream === "undefined") throw new Problem("This browser is too old. Try again in an up to date one.");
+      if (file.size > MAX_SENT) throw new Problem("That file is too big to send from here. You can send it on GitHub instead.");
+      const made = await convert(file);
+      if (id !== choosing) return;
+      ready = { file, label: made.label };
+      $("details").hidden = false;
+      $("send").disabled = false;
+      const wrong = made.wrong.length ? ` ${count(made.wrong.length, "has", "have")} something wrong with the curly brackets or the |, and can’t be used like that. You can see which by choosing it above first.` : "";
+      $("sent").textContent = `${file.name} (${made.label}) can be sent. ${describe(made)}${wrong}`;
+    } catch (e) {
+      if (id !== choosing) return;
+      if (!(e instanceof Problem)) console.error(e);
+      $("sent").textContent = e instanceof Problem ? e.message : "That spreadsheet can’t be read. Save it again as .xlsx, then try again.";
+    }
+  });
+
+  $("send").addEventListener("click", async () => {
+    if (!ready) return;
+    const { file, label } = ready, id = choosing, form = new FormData();
+    form.append("language", label);
+    form.append("name", $("sender").value);
+    form.append("note", $("note").value);
+    form.append("file", file, "translation.xlsx");
+    $("send").disabled = true;
+    $("sent").textContent = "Sending " + file.name;
+    let text = "It couldn’t be sent just now. Try again later, or send it on GitHub.", isSent = false;
+    try {
+      const reply = await fetch(SEND_TO, { method: "POST", body: form, credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(60000) });
+      isSent = reply.ok;
+      if (isSent) text = "Sent. Thank you for helping!";
+      else if (reply.status === 429) text = "Too many have been sent for now. Try again later, or send it on GitHub.";
+      else if (reply.status === 400 || reply.status === 413) text = "It wasn’t accepted, as it doesn’t look like one of these spreadsheets. Save it again as .xlsx, or send it on GitHub.";
+    } catch { }
+    // Another was chosen meanwhile
+    if (id !== choosing) return;
+    $("sent").textContent = text;
+    $("send").disabled = false;
+    if (isSent) {
+      ready = null;
+      $("details").hidden = true;
+      $("note").value = "";
+    }
   });
 
   connect("old", "update", "moved", "left", async file => {

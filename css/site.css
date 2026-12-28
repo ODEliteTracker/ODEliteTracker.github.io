@@ -29,6 +29,11 @@ strong { color: #fff; font-weight: 600; }
 .actions .file:focus-within { outline: 2px solid #fff; outline-offset: 2px; }
 [hidden] { display: none !important; }
 #problems, #left { overflow-wrap: anywhere; }
+.form { display: grid; gap: 6px; max-width: 520px; margin: 16px 0 28px; }
+.form input, .form textarea { width: 100%; margin-bottom: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: #fff; font: inherit; resize: vertical; }
+.form input:focus-visible, .form textarea:focus-visible, .form button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.form button { justify-self: start; padding: 10px 26px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: #121212; font: inherit; font-weight: 600; cursor: pointer; }
+.form button:disabled { opacity: .5; cursor: default; }
 .actions a:hover { filter: brightness(1.2); }
 figure { margin: 20px 0; }
 figure a { display: block; }
