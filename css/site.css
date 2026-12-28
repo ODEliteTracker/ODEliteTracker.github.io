@@ -28,7 +28,7 @@ strong { color: #fff; font-weight: 600; }
 .actions .file:hover { filter: brightness(1.2); }
 .actions .file:focus-within { outline: 2px solid #fff; outline-offset: 2px; }
 [hidden] { display: none !important; }
-#problems { overflow-wrap: anywhere; }
+#problems, #left { overflow-wrap: anywhere; }
 .actions a:hover { filter: brightness(1.2); }
 figure { margin: 20px 0; }
 figure a { display: block; }

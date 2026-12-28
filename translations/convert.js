@@ -1,12 +1,12 @@
 "use strict";
-// Turns a translator's spreadsheet into a language file for the app. It is all done here, and nothing is sent anywhere.
+// Turns a translator's spreadsheet into a language file for the app, or moves their work into the newest spreadsheet.
+// It is all done here, and nothing is sent anywhere.
 // Does the same as the script that puts the spreadsheets into the app, so what is tried is what goes in.
 (function () {
   const CODES = { "German": "de", "French": "fr", "Spanish": "es", "Brazilian Portuguese": "pt-BR", "Russian": "ru" };
   const MAX_SIZE = 20 * 1024 * 1024, MAX_PROBLEMS = 100;
   const ENDING = /( ?:|\.\.\.|\?)$/;
   const $ = id => document.getElementById(id);
-  let address = null, reading = 0;
 
   class Problem extends Error { }
 
@@ -43,26 +43,72 @@
   const getText = from => [...from.children].filter(x => x.localName === "t" || x.localName === "r")
     .map(x => x.localName === "t" ? x.textContent : all(x, "t").map(t => t.textContent).join("")).join("");
 
-  async function readSheets(file) {
+  const getColumn = cell => [...cell.getAttribute("r").match(/^[A-Z]+/)[0]].reduce((column, x) => column * 26 + x.charCodeAt(0) - 64, 0) - 1;
+
+  // Every sheet by name, with the name and XML of its file, and its rows of text
+  async function readBook(file) {
     const files = await unzip(file), sheets = new Map();
     const shared = files.has("xl/sharedStrings.xml") ? all(await readXml(files, "xl/sharedStrings.xml"), "si").map(getText) : [];
     const places = new Map(all(await readXml(files, "xl/_rels/workbook.xml.rels"), "Relationship").map(x => [x.getAttribute("Id"), x.getAttribute("Target")]));
     for (const sheet of all(await readXml(files, "xl/workbook.xml"), "sheet")) {
       const id = [...sheet.attributes].find(x => x.localName === "id" && x.namespaceURI)?.value, place = places.get(id) ?? "";
-      const xml = await readXml(files, place.startsWith("/") ? place.slice(1) : "xl/" + place);
-      sheets.set(sheet.getAttribute("name"), all(xml, "row").map(row => {
+      const path = place.startsWith("/") ? place.slice(1) : "xl/" + place, xml = await readXml(files, path);
+      sheets.set(sheet.getAttribute("name"), { path, xml, rows: all(xml, "row").map(row => {
         const values = [];
         for (const cell of all(row, "c")) {
-          let column = 0;
-          for (const letter of cell.getAttribute("r").match(/^[A-Z]+/)[0]) column = column * 26 + letter.charCodeAt(0) - 64;
           const type = cell.getAttribute("t"), value = all(cell, "v")[0]?.textContent ?? "", inline = all(cell, "is")[0];
           const text = type === "s" ? shared[+value] : type === "inlineStr" ? (inline ? getText(inline) : "") : value;
-          values[column - 1] = (text ?? "").replace(/\r\n/g, "\n").trim();
+          values[getColumn(cell)] = (text ?? "").replace(/\r\n/g, "\n").trim();
         }
         return Array.from(values, x => x ?? "");
-      }).filter(x => x.length));
+      }) });
     }
-    return sheets;
+    return { files, sheets };
+  }
+
+  const readSheets = async file => new Map([...(await readBook(file)).sheets].map(([name, x]) => [name, x.rows.filter(row => row.length)]));
+
+  function getChecksum(bytes) {
+    let sum = -1;
+    for (const x of bytes) {
+      sum ^= x;
+      for (let i = 0; i < 8; i++) sum = sum >>> 1 ^ (sum & 1 ? 0xedb88320 : 0);
+    }
+    return ~sum >>> 0;
+  }
+
+  // Not compressed, as it is only a megabyte or two and opens the same
+  function zip(files) {
+    const parts = [], entries = [];
+    let at = 0, entriesSize = 0;
+    for (const [name, data] of files) {
+      const nameBytes = new TextEncoder().encode(name), sum = getChecksum(data);
+      const start = new DataView(new ArrayBuffer(30)), entry = new DataView(new ArrayBuffer(46));
+      start.setUint32(0, 0x04034b50, true);
+      entry.setUint32(0, 0x02014b50, true);
+      entry.setUint16(4, 20, true);
+      for (const [view, from] of [[start, 4], [entry, 6]]) {
+        view.setUint16(from, 20, true);
+        view.setUint16(from + 2, 0x0800, true);
+        view.setUint16(from + 8, 0x0021, true);
+        view.setUint32(from + 10, sum, true);
+        view.setUint32(from + 14, data.length, true);
+        view.setUint32(from + 18, data.length, true);
+        view.setUint16(from + 22, nameBytes.length, true);
+      }
+      entry.setUint32(42, at, true);
+      parts.push(start.buffer, nameBytes, data);
+      entries.push(entry.buffer, nameBytes);
+      at += 30 + nameBytes.length + data.length;
+      entriesSize += 46 + nameBytes.length;
+    }
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, files.size, true);
+    end.setUint16(10, files.size, true);
+    end.setUint32(12, entriesSize, true);
+    end.setUint32(16, at, true);
+    return new Blob([...parts, ...entries, end.buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
   }
 
   // ---- What was translated
@@ -95,13 +141,16 @@
     return getValues(text) !== getValues(english) || countBars(text) !== countBars(english);
   }
 
-  async function convert(file) {
+  async function readSpreadsheet(file) {
     if (file.size > MAX_SIZE) throw new Problem("That file is too big to be one of these spreadsheets.");
-    const sheets = await readSheets(file), main = sheets.get("All texts")?.[0] ?? [];
-    let code = CODES[main[main.indexOf("English") + 1]];
-    const isNew = !code && main.includes("Your translation");
+    const sheets = await readSheets(file), main = sheets.get("All texts")?.[0] ?? [], name = main[main.indexOf("English") + 1];
+    const code = CODES[name], isNew = !code && main.includes("Your translation");
     if (!code && !isNew) throw new Problem("That isn’t one of the spreadsheets from this page, or its headings have been changed.");
+    return { sheets, code, isNew, filename: `ODEliteTracker-${isNew ? "New language" : name}.xlsx`.replaceAll(" ", "-") };
+  }
 
+  async function convert(file) {
+    let { sheets, code, isNew } = await readSpreadsheet(file);
     const answers = getAnswers(sheets);
     if (!answers.size) throw new Problem("Nothing is filled in yet. Write in the yellow column of the spreadsheet, save it, then choose it again.");
 
@@ -131,43 +180,137 @@
     return { code, language, changed, filled, total: Object.keys(language.texts).length, isNew, wrong: [...wrong], lost };
   }
 
-  // ---- The page
-  function show(text, problems = []) {
-    $("result").textContent = text;
-    $("problems").replaceChildren(...problems.slice(0, MAX_PROBLEMS).map(x => {
-      const item = document.createElement("li");
-      item.textContent = x;
-      return item;
-    }));
+  // ---- The newest spreadsheet, with what was written in an older one
+  const WRITTEN = ["Your correction", "Your translation", "Your answer", "Comment"], NEW = "New";
+
+  async function update(file) {
+    const { sheets, filename } = await readSpreadsheet(file);
+    const reply = await fetch(filename, { cache: "no-cache" });
+    if (!reply.ok) throw new Problem("The newest spreadsheet couldn’t be downloaded. Try again in a minute.");
+    const { files, sheets: newest } = await readBook(await reply.blob());
+    const sharedPath = "xl/sharedStrings.xml", shared = await readXml(files, sharedPath), changed = new Map([[sharedPath, shared]]);
+    let count = all(shared, "si").length, added = 0, moved = 0;
+    const make = (xml, name, text = "") => {
+      const made = xml.createElementNS(xml.documentElement.namespaceURI, name);
+      made.textContent = text;
+      return made;
+    };
+    const write = (xml, cell, text) => {
+      const line = make(shared, "t", text), item = make(shared, "si");
+      line.setAttribute("xml:space", "preserve");
+      item.append(line);
+      shared.documentElement.append(item);
+      cell.setAttribute("t", "s");
+      cell.replaceChildren(make(xml, "v", String(count++)));
+    };
+
+    const lost = [];
+    for (const [name, { path, xml, rows: [newHead, ...newRows] }] of newest) {
+      const key = ["English", "Question"].find(x => newHead?.includes(x));
+      if (!key || !sheets.has(name)) continue;
+      const exact = new Map(), similar = new Map();
+      // Some spreadsheets had what was new on a sheet of its own as well
+      for (const [head, ...rows] of (name === "All texts" ? ["New texts", name] : [name]).map(x => sheets.get(x)).filter(x => x?.[0]?.includes(key))) {
+        for (const row of rows) {
+          const english = row[head.indexOf(key)] ?? "", entry = exact.get(english) ?? { english, written: new Map(), used: false };
+          for (const x of WRITTEN) {
+            const text = row[head.indexOf(x)];
+            if (text && !(x === "Comment" && text === NEW)) entry.written.set(x, text);
+          }
+          exact.set(english, entry);
+          similar.set(normalise(english), entry);
+        }
+      }
+      changed.set(path, xml);
+      const xmlRows = all(xml, "row").slice(1);
+      newRows.forEach((row, i) => {
+        const english = row[newHead.indexOf(key)], entry = exact.get(english) ?? similar.get(normalise(english));
+        const cells = new Map(all(xmlRows[i], "c").map(x => [getColumn(x), x]));
+        // So that they can be found with the filter
+        if (!entry && name === "All texts") added++;
+        for (const [column, text] of entry?.written ?? (name === "All texts" ? [["Comment", NEW]] : [])) {
+          const cell = cells.get(newHead.indexOf(column));
+          if (cell) write(xml, cell, text);
+        }
+        if (entry && !entry.used) {
+          entry.used = true;
+          if (entry.written.size) moved++;
+        }
+      });
+      for (const x of exact.values()) if (!x.used && x.written.size) lost.push(`${x.english} → ${[...x.written.values()].join(", ")}`);
+    }
+    // These are optional, and would now be wrong
+    for (const x of ["count", "uniqueCount"]) shared.documentElement.removeAttribute(x);
+
+    const output = new Map();
+    for (const name of files.keys()) output.set(name, new TextEncoder().encode(new XMLSerializer().serializeToString(changed.get(name) ?? await readXml(files, name))));
+    return { file: zip(output), filename, added, moved, lost };
   }
 
-  $("sheet").addEventListener("change", async () => {
-    const file = $("sheet").files[0], id = ++reading;
-    // So that the same file can be chosen again after changing it
-    $("sheet").value = "";
-    if (!file) return;
-    $("save").hidden = true;
-    if (address) URL.revokeObjectURL(address);
-    address = null;
-    show("Reading " + file.name);
-    try {
-      if (typeof DecompressionStream === "undefined") throw new Problem("This browser is too old. Try again in an up to date one.");
-      const made = await convert(file);
-      if (id !== reading) return;
-      address = URL.createObjectURL(new Blob([JSON.stringify(made.language, null, 2)], { type: "application/json" }));
-      $("save").href = address;
-      $("save").download = made.code + ".json";
-      $("save").hidden = false;
-      const problems = [
+  // ---- The page
+  const count = (number, one, many) => `${number} ${number === 1 ? one : many}`;
+
+  // One place to choose a spreadsheet, with the link to save what is made from it and what there is to say about it
+  function connect(input, link, result, list, make) {
+    let address = null, reading = 0;
+
+    function show(text, problems = []) {
+      $(result).textContent = text;
+      $(list).replaceChildren(...problems.slice(0, MAX_PROBLEMS).map(x => {
+        const item = document.createElement("li");
+        item.textContent = x;
+        return item;
+      }));
+    }
+
+    $(input).addEventListener("change", async () => {
+      const file = $(input).files[0], id = ++reading;
+      // So that the same file can be chosen again after changing it
+      $(input).value = "";
+      if (!file) return;
+      $(link).hidden = true;
+      if (address) URL.revokeObjectURL(address);
+      address = null;
+      show("Reading " + file.name);
+      try {
+        if (typeof DecompressionStream === "undefined") throw new Problem("This browser is too old. Try again in an up to date one.");
+        const made = await make(file);
+        if (id !== reading) return;
+        address = URL.createObjectURL(made.blob);
+        $(link).href = address;
+        $(link).download = made.filename;
+        $(link).hidden = false;
+        show(made.text + (made.problems.length ? ` ${count(made.problems.length, "needs", "need")} another look:` : ""), made.problems);
+      } catch (e) {
+        if (id !== reading) return;
+        if (!(e instanceof Problem)) console.error(e);
+        show(e instanceof Problem ? e.message : "That spreadsheet can’t be read. Save it again as .xlsx, then try again.");
+      }
+    });
+  }
+
+  connect("sheet", "save", "result", "problems", async file => {
+    const made = await convert(file);
+    return {
+      blob: new Blob([JSON.stringify(made.language, null, 2)], { type: "application/json" }),
+      filename: made.code + ".json",
+      text: `${file.name} is ready. ` + (made.isNew ? `${made.filled} of ${made.total} texts are translated.` : `${count(made.changed, "text is", "texts are")} different from what the app has now.`),
+      problems: [
         ...made.wrong.map(x => "Left as it was, as the numbers in curly brackets or the | aren’t the same as in the English: " + x),
         ...made.lost.map(x => "Not used, as the app doesn’t have this English text. Was it changed? " + x),
-      ];
-      const count = made.isNew ? `${made.filled} of ${made.total} texts are translated.` : `${made.changed} ${made.changed === 1 ? "text is" : "texts are"} different from what the app has now.`;
-      show(`${file.name} is ready. ${count}` + (problems.length ? ` ${problems.length} ${problems.length === 1 ? "needs" : "need"} another look:` : ""), problems);
-    } catch (e) {
-      if (id !== reading) return;
-      if (!(e instanceof Problem)) console.error(e);
-      show(e instanceof Problem ? e.message : "That spreadsheet can’t be read. Save it again as .xlsx, then try again.");
-    }
+      ],
+    };
+  });
+
+  connect("old", "update", "moved", "left", async file => {
+    const made = await update(file);
+    return {
+      blob: made.file,
+      filename: made.filename,
+      text: (made.moved || made.lost.length ? `The newest spreadsheet is ready, with your work on ${count(made.moved, "text", "texts")} in it. `
+          : "Nothing is filled in on that one, so this is the newest spreadsheet as it is. ")
+        + (made.added ? `${count(made.added, "text has", "texts have")} been added since yours.` : "Nothing has been added since yours."),
+      problems: made.lost.map(x => "Not moved, as the app doesn’t have this English text now: " + x),
+    };
   });
 })();
