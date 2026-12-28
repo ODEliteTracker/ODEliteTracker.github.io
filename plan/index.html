@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Only map.js and the font are loaded, and nothing can be sent from this page. The plan is after the # in the link, which browsers don't send to the website either -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<!-- Only map.js, stats.js and the font are loaded, and all that is sent is a page view count without the plan. The plan is after the # in the link, which browsers don't send to the website either -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Colony plan for OD Elite Tracker">
@@ -89,6 +89,7 @@
     <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
   </footer>
 </main>
+<script src="../js/stats.js"></script>
 <script src="map.js"></script>
 <script>
 "use strict";

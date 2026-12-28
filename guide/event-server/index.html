@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Send the journal events you choose from OD Elite Tracker to a server of your own, and what each message looks like.">
+<meta property="og:title" content="Your own server guide - OD Elite Tracker">
+<meta property="og:description" content="Send the journal events you choose from OD Elite Tracker to a server of your own, and what each message looks like.">
+<title>Your own server guide - OD Elite Tracker</title>
+<link rel="icon" href="../../img/logo.png">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a class="home" href="../../index.html"><img src="../../img/logo.png" alt="">OD Elite Tracker</a>
+    <a href="../../guide/getting-started/index.html">Getting started</a>
+    <a href="../../index.html#guides" aria-current="page">Guides</a>
+    <a href="../../translations/index.html">Translations</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" data-download>Download</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker">GitHub</a>
+  </nav>
+</header>
+<main>
+<h1>Send events to your own server</h1>
+<p class="lead">The app can send the journal events you choose to any server you like, as they happen. A squadron could use it to keep a shared record, for example.</p>
+<ul>
+  <li><a href="#setup">Set it up in the app</a></li>
+  <li><a href="#sent">What is sent, and what never is</a></li>
+  <li><a href="#server">Write a server for it</a></li>
+</ul>
+<p>It is off until you turn it on. If you only want to keep Inara, EDSM or EDDN up to date, you don’t need this.</p>
+
+<h2 id="setup">Set it up in the app</h2>
+<p>Whoever runs the server gives you its address, and usually a code of your own.</p>
+<ol>
+  <li>Open <strong>Settings</strong>, the cog at the bottom left.</li>
+  <li>In the <strong>Event Server</strong> card, enter the <strong>Address</strong> and your <strong>Private Code</strong>, then select <strong>Save and Test</strong>. This sends a message without any events, and says whether the server took it. If it did, the app asks whether to send events for the commander you have chosen.</li>
+  <li>Select <strong>Events</strong> and tick what to send. You can tick a whole group, such as Trade, or single events.</li>
+  <li>To turn it on or off for a commander later, use the <strong>Send Events</strong> column in the list of commanders, then select <strong>Save Changes</strong>. Your commander’s name is sent with the events, so leave out any that have nothing to do with it.</li>
+</ol>
+<div class="note">Only send to someone you trust, and only the events they need. Some events show where you are and how many credits you have.</div>
+
+<h2 id="sent">What is sent, and what never is</h2>
+<p>Select <strong>Last Sent</strong> to see everything that was in the last message.</p>
+<div class="scroll"><table>
+  <tr><th>Sent</th><td>The events you ticked, as the game wrote them, with your commander name, the game version, and the system and station you were at.</td></tr>
+  <tr><th>Never sent</th><td>Chat, friends, wings and multicrew events, and the ID Frontier gives your account.</td></tr>
+  <tr><th>Not sent either</th><td>Anything from before you turned it on or while the app was closed, and anything from Legacy, a beta or Arena.</td></tr>
+</table></div>
+<p>If the server can’t be reached, events wait and are sent later, even if you close the app in between. It keeps the newest 10,000. Entering another address or unticking your commander clears the ones that are waiting.</p>
+
+<h2 id="server">Write a server for it</h2>
+<p>The app sends a <strong>POST</strong> with JSON to the address. The address has to be https, unless it is on the same computer or a local network address such as 192.168.1.20.</p>
+<pre>POST /events HTTP/1.1
+Authorization: Bearer the-private-code
+Content-Type: application/json; charset=utf-8
+User-Agent: ODEliteTracker/2.1.0
+
+{
+  "App": "ODEliteTracker",
+  "AppVersion": "2.1.0",
+  "Commander": "Jameson",
+  "GameVersion": "4.3.1.0",
+  "Test": false,
+  "Events": [
+    {
+      "Id": "Journal.2026-12-27T182842.01.log:111579",
+      "System": "Marren's Hope",
+      "SystemAddress": 5070074500003,
+      "Station": "Quarrel Foundry",
+      "MarketID": 3228000009,
+      "Multicrew": false,
+      "GameMode": "MainGame",
+      "Event": {
+        "timestamp": "2026-12-27T18:46:40Z",
+        "event": "MarketSell",
+        "MarketID": 3228000009,
+        "Type": "gold",
+        "Count": 100,
+        "SellPrice": 48000,
+        "TotalSale": 4800000,
+        "AvgPricePaid": 0
+      }
+    }
+  ]
+}</pre>
+<div class="scroll"><table>
+  <tr><th>Authorization</th><td>The private code. It is left out if the user didn’t enter one.</td></tr>
+  <tr><th>Commander</th><td>One message is always from one commander. Use the code to know who sent it, as anyone could write any name here.</td></tr>
+  <tr><th>Test</th><td>True when the user selected Save and Test. Events is then empty.</td></tr>
+  <tr><th>Events</th><td>Up to 100, oldest first.</td></tr>
+  <tr><th>Id</th><td>The same event always has the same one. If a reply gets lost the app sends the event again, so ignore any Id you already have from that commander.</td></tr>
+  <tr><th>System to MarketID</th><td>Where the commander was. They are null when the app doesn’t know, or when the commander isn’t at a station.</td></tr>
+  <tr><th>Multicrew</th><td>True while aboard another commander’s ship. The journal then has that ship’s movements.</td></tr>
+  <tr><th>GameMode</th><td>MainGame, or Operation during an Operation. In an Operation the commander is almost a copy. Bounties are kept, but deaths don’t count, materials used are given back and anything picked up on foot is lost. The stations are temporary too, so don’t save them as real ones.</td></tr>
+  <tr><th>Event</th><td>The event from the journal.</td></tr>
+</table></div>
+<h3>Where an event differs from the journal</h3>
+<ul>
+  <li><strong>FID</strong> is taken out.</li>
+  <li><strong>FSSSignalDiscovered</strong> is never sent one signal at a time. The app puts them together into one, with the same event name and a <strong>signals</strong> array, as EDDN does. There is an example below.</li>
+  <li><strong>ColonisationConstructionDepot</strong> is sent once per visit, when the commander undocks. The game writes it again after every delivery, and about every 15 seconds while docked, so only the latest one is sent. It also goes if the commander logs out or closes the game or the app, or if the updates stop for a minute, such as after a crash.</li>
+  <li><strong>ColonisationConstructionDepot</strong> also has <strong>BuildType</strong>, such as Dodec or Refinery Hub, which the app works out from what the site needs. It is always in English, and is left out when the app doesn’t recognise the site.</li>
+  <li>Events that <strong>list everything you have</strong> are only sent when something in them has changed since the last one. The first one after the app starts, or after its settings are changed, is always sent. These are ShipLocker, Backpack, Materials, Loadout, SuitLoadout, StoredModules, StoredShips, EngineerProgress, CarrierStats and Statistics.</li>
+  <li><strong>ScanOrganic</strong> is only sent for the Log and Sample scans, as with EDDN. The game writes one Log, two Samples and one Analyse for each species. The third scan writes both the second Sample and, about 5 seconds later, the Analyse. That one can come after the commander has left the body, so its system could be wrong.</li>
+  <li><strong>ScanOrganic</strong> also has BodyName, Latitude and Longitude, and <strong>CodexEntry</strong> has BodyName, when the app knows them.</li>
+  <li>Events such as <strong>Market</strong> and <strong>NavRoute</strong> only say that the game wrote a separate file. What is in that file is not sent.</li>
+</ul>
+<h3>FSS signals</h3>
+<p>Each item in <strong>signals</strong> is the event the game wrote for that signal. More than one of these can arrive for the same system, as the game doesn’t always find every signal at once.</p>
+<pre>"Event": {
+  "timestamp": "2026-12-27T18:46:40Z",
+  "event": "FSSSignalDiscovered",
+  "SystemAddress": 5070074500003,
+  "signals": [
+    {
+      "timestamp": "2026-12-27T18:46:40Z",
+      "event": "FSSSignalDiscovered",
+      "SystemAddress": 5070074500003,
+      "SignalName": "Quarrel Foundry",
+      "SignalType": "Outpost",
+      "IsStation": true
+    },
+    {
+      "timestamp": "2026-12-27T18:46:40Z",
+      "event": "FSSSignalDiscovered",
+      "SystemAddress": 5070074500003,
+      "SignalName": "$MULTIPLAYER_SCENARIO42_TITLE;",
+      "SignalName_Localised": "Nav Beacon",
+      "SignalType": "NavBeacon"
+    }
+  ]
+}</pre>
+<h3>What to answer</h3>
+<p>Only the status code matters. The app doesn’t read the rest, and waits up to 15 seconds.</p>
+<div class="scroll"><table>
+  <tr><th>200 to 299</th><td>You have the events. Save them before you answer.</td></tr>
+  <tr><th>400 or 422</th><td>You will never take these events. The app forgets them and goes on with the next.</td></tr>
+  <tr><th>413</th><td>The message is too large. The app sends fewer events at a time.</td></tr>
+  <tr><th>401 or 403</th><td>The code is wrong. The user is told, and the events wait.</td></tr>
+  <tr><th>Anything else</th><td>The events wait. The app tries again after 5 seconds, then less and less often, up to every 5 minutes. It waits longer if you send Retry-After, up to an hour.</td></tr>
+</table></div>
+<p>Redirects are not followed, so give out the final address.</p>
+</main>
+<footer>
+  <p>The screenshots use a made-up commander with made-up missions, stations and factions.</p>
+  <p>OD Elite Tracker is not affiliated with Frontier Developments, the developers of Elite Dangerous.</p>
+  <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
+</footer>
+<script src="../../js/download.js"></script>
+<script src="../../js/stats.js"></script>
+</body>
+</html>

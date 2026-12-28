@@ -43,6 +43,7 @@ table { width: 100%; border-collapse: collapse; }
 th, td { padding: 8px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
 tr:first-child > * { border-top: 0; }
 th { width: 210px; color: #fff; font-weight: 600; }
+pre { max-width: 760px; margin: 16px 0; padding: 14px 16px; overflow-x: auto; background: var(--card); border-radius: 6px; font: 14px/1.5 Consolas, "Cascadia Mono", monospace; }
 .small { font-size: 14px; }
 .note { max-width: 760px; margin: 20px 0; padding: 10px 16px; border-left: 3px solid var(--accent); background: var(--card); }
 .next { padding: 1px 8px; border: 1px solid var(--accent); border-radius: 10px; color: var(--accent); font-size: 13px; font-weight: 400; white-space: nowrap; }

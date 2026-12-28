@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="description" content="How to use the System Map and orrery in OD Elite Tracker for Elite Dangerous.">
 <meta property="og:title" content="System map guide - OD Elite Tracker">
 <meta property="og:description" content="How to use the System Map and orrery in OD Elite Tracker for Elite Dangerous.">
@@ -40,12 +40,16 @@
 <h2>Moving around</h2>
 <div class="scroll"><table>
   <tr><th>Map</th><td>Drag to move and scroll to zoom. Double click a body to go to it, and <strong>Fit</strong> shows everything again.</td></tr>
-  <tr><th>Orrery</th><td>The system in 3D, with every body where it is right now. Drag to turn it, hold the right button to move it, and double click a body to follow it. Speed time up to watch them move, or use <strong>Go to Date</strong> to see where they will be.</td></tr>
+  <tr><th>Orrery</th><td>The system in 3D, with every body where it is right now. Drag to turn it, hold the right button to move it, and double click a body to follow it. Speed time up to watch them move, or use <strong>Go to Date</strong> to see where they will be. The rings show the distance from the main star, or from the body you are following, and the last of the buttons on the map turns them off.</td></tr>
 </table></div>
+<p>To give the map all of the space, turn off the button with a <strong>window and side panel</strong> on it. That hides the details, and turning it on brings them back. The map follows you from system to system, so it works well left open on a second screen. If that screen is portrait, the details go under the map and the buttons along the top.</p>
 <figure>
   <a href="../../img/orrery.png"><img src="../../img/orrery.png" width="1920" height="1000" alt="The orrery, showing three stars and their orbits" loading="lazy"></a>
   <figcaption>The orrery. The buttons at the bottom run time forwards or backwards.</figcaption>
 </figure>
+<h2>What is left to do</h2>
+<p>The line under the system name shows whether you have scanned everything, how many bodies are worth mapping or have biology left to sample, and what your scans are worth. The <strong>Worth Visiting</strong> tab on the right lists those bodies, nearest first. Click one to select it, or double click to go to it.</p>
+<p>Turn on <strong>Plan a Route</strong> there to put them in a quick order to fly between, starting from where you are. The orrery shows the legs still to fly in orange and the ones you have done as a dim dashed line. The times are a rough guide for normal supercruise, so SCO will beat them.</p>
 <p>A blue arc over a body means you can land there, and a blue halo means it has an atmosphere, as on the game’s own map.</p>
 </main>
 <footer>
@@ -54,5 +58,6 @@
   <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
 </footer>
 <script src="../../js/download.js"></script>
+<script src="../../js/stats.js"></script>
 </body>
 </html>

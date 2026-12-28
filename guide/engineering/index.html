@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="description" content="How to plan ships, engineering and suits in OD Elite Tracker, and share a ship build as a link.">
 <meta property="og:title" content="Engineering guide - OD Elite Tracker">
 <meta property="og:description" content="How to plan ships, engineering and suits in OD Elite Tracker, and share a ship build as a link.">
@@ -59,6 +59,29 @@
 <h2>Compare with a ship you own</h2>
 <p>Choose a ship next to <strong>Compare with</strong>, and anything it already has is marked as done. <strong>Import Ship</strong> makes a list from the ship you are flying, and <strong>Import Build</strong> from a build you have copied.</p>
 
+<h2 id="modifications">Look up a modification</h2>
+<p>The <strong>Modifications</strong> tab shows what every modification does, for ships and on foot gear.</p>
+<figure>
+  <a href="../../img/e-mods.png"><img src="../../img/e-mods.png" width="1920" height="1000" alt="The Modifications tab, with the modifications of each weapon" loading="lazy"></a>
+  <figcaption>Choose a group at the top, or search all of them at once. Merc coins marks the ones that need them.</figcaption>
+</figure>
+<p>Select a modification to open its page:</p>
+<figure>
+  <a href="../../img/e-mod.png"><img src="../../img/e-mod.png" width="1920" height="1000" alt="The page of the overcharged multi-cannon, with a card for each grade and each experimental effect" loading="lazy"></a>
+  <figcaption>Green is better and red is worse. The numbers in brackets are how many of a material you have.</figcaption>
+</figure>
+<ul>
+  <li>The buttons at the top switch to the module’s other modifications.</li>
+  <li>An engineer is faded if they are locked, or your rank with them is too low for that grade.</li>
+  <li><strong>Add To Wishlist</strong> adds a ship modification to the wishlist you have open.</li>
+  <li><strong>Back</strong> returns to the list, and so does the back button on your mouse.</li>
+</ul>
+<p>On foot modifications show what they cost and who does them, but not figures for what they change.</p>
+<figure>
+  <a href="../../img/e-tip.png"><img src="../../img/e-tip.png" width="439" height="187" alt="The changes of a long range multi-cannon for grades 1 to 5" loading="lazy"></a>
+  <figcaption>Hover over a modification or experimental effect in the wishlist or ship editor to see this there.</figcaption>
+</figure>
+
 <h2 id="ship-editor">Ship editor</h2>
 <figure>
   <a href="../../img/e-editor.png"><img src="../../img/e-editor.png" width="1920" height="1000" alt="The Ship Editor with an engineered Python" loading="lazy"></a>
@@ -92,8 +115,9 @@
 </figure>
 <figure>
   <a href="../../img/e-engineers.png"><img src="../../img/e-engineers.png" width="1920" height="1000" alt="The Ship Engineers tab" loading="lazy"></a>
-  <figcaption>Your rank with each engineer, how far away they are, and what they work on.</figcaption>
+  <figcaption>Your engineers on the left, and everything about the chosen one on the right. The hexagons are your rank.</figcaption>
 </figure>
+<p>Select an engineer to see what it takes to unlock them, how to reach the next rank, and what they work on. The ones you haven’t unlocked are faded, but you can still select them. You can sort the list by access level, name or distance, and the arrow next to it turns the order around. The search box also finds modules, so “thruster” lists everyone who works on thrusters. The foot engineers have the same list.</p>
 
 <h2>Suits and weapons</h2>
 <figure>
@@ -111,5 +135,6 @@
   <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
 </footer>
 <script src="../../js/download.js"></script>
+<script src="../../js/stats.js"></script>
 </body>
 </html>

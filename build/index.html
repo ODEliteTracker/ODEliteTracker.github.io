@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Nothing can be sent from this page. The build is after the # in the link, which browsers don't send to the website either -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- All that is sent from this page is a page view count without the build. The build is after the # in the link, which browsers don't send to the website either -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Ship build for OD Elite Tracker">
@@ -35,6 +35,7 @@
   <p>OD Elite Tracker is not affiliated with <a href="https://www.frontier.co.uk/" rel="noopener">Frontier Developments</a>, the developers of <a href="https://www.elitedangerous.com/" rel="noopener">Elite Dangerous</a>. Ship and module data is from <a href="https://edsy.org/" rel="noopener">EDSY</a>.</p>
   <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
 </footer>
+<script src="../js/stats.js"></script>
 <script src="names.js"></script>
 <script src="build.js"></script>
 </body>

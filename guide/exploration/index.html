@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="description" content="How to use the Exploration view in OD Elite Tracker to find bodies worth mapping and life worth sampling in Elite Dangerous.">
 <meta property="og:title" content="Exploration guide - OD Elite Tracker">
 <meta property="og:description" content="How to use the Exploration view in OD Elite Tracker to find bodies worth mapping and life worth sampling in Elite Dangerous.">
@@ -82,6 +82,9 @@
   <figcaption>Two of the thirteen kinds of Tubus Cavas found. The map shows which regions it lives in.</figcaption>
 </figure>
 <p>Under <strong>Exo Data</strong>, <strong>Checklist</strong> has every species in the game and how many of its colours you have found. Choose a <strong>Region</strong> to see only what lives there, or select a species to see where to look for it. It can be opened in a window of its own too.</p>
+<p>If some of your journals are missing, <strong>Mark Finds</strong> lets you tick off what you have already found. Choose a region first to say where you found it, or leave it on <strong>All</strong> if you don't know. Select a species to tick its colours as well. These show as <strong>Marked</strong>, count towards the totals and stop you being told that they are new. A real scan takes over from a mark.</p>
+<p>Next to it, <strong>Codex</strong> has a page for every species with what it is worth, the conditions it needs, what decides its colour and a map of the regions it is found in. Selecting a species name in the <strong>Exploration</strong> or <strong>Exo Data</strong> lists opens its page, and <strong>Back</strong> returns you to where you were. The <strong>Bioforge</strong> button lists the colours, and choosing one opens it on Canonn's <a href="https://bioforge.canonn.tech/">Bioforge</a> site, with charts of where it has been found. Selecting a colour under <strong>Variants</strong> does the same.</p>
+<p>The page also shows where other players have reported the species: dots on the region map, and the ten <strong>Nearest Finds</strong> to you. Select a system’s name to copy it. The ring on the map is you, and the largest dots are those ten. Click anywhere on the map to list the finds nearest to there instead. The mouse wheel zooms, dragging moves the map, and a double click shows all of it again. The finds come from the app’s own server, which is only sent the species and your position, or the place you clicked, and only while the tab is open.</p>
 
 <h2 id="statistics">Statistics</h2>
 <p>Adds up what you have found, for all time, for today, or for an expedition.</p>
@@ -139,5 +142,6 @@
   <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
 </footer>
 <script src="../../js/download.js"></script>
+<script src="../../js/stats.js"></script>
 </body>
 </html>
