@@ -20,11 +20,12 @@
     <a href="../../translations/index.html">Translations</a>
     <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" data-download>Download</a>
     <a href="https://github.com/WarmedxMints/ODEliteTracker">GitHub</a>
+    <a href="https://discord.gg/PsJm8YkFsr">Discord</a>
   </nav>
 </header>
 <main>
 <h1>Engineering</h1>
-<p class="lead">List the engineering you want, and see which materials you need, what to trade for them, and which engineers to visit. It can plan whole ships too, and share them.</p>
+<p class="lead">List the engineering you want, and see which materials you need, what to trade for them, and which engineers to visit. It also shows what technology brokers sell and where to find Guardian parts, and it can plan whole ships and share them.</p>
 <figure>
   <a href="../../img/engineering.png"><img src="../../img/engineering.png" width="1920" height="1000" alt="The Ship Wishlist tab"></a>
   <figcaption>Six upgrades on the left. What they need and where to go for them on the right.</figcaption>
@@ -38,8 +39,8 @@
   <li><strong>Read the right side.</strong> Get the materials, then follow the route.</li>
 </ol>
 <figure>
-  <a href="../../img/e-search.png"><img src="../../img/e-search.png" width="910" height="305" alt="Search results for fsd" loading="lazy"></a>
-  <figcaption>You can include the effect too, as in “multi over corrosive”.</figcaption>
+  <a href="../../img/e-search.png"><img src="../../img/e-search.png" width="910" height="512" alt="Search results for fsd" loading="lazy"></a>
+  <figcaption>You can include the effect too, as in “multi over corrosive”. Things from technology brokers are at the end.</figcaption>
 </figure>
 
 <h2>Materials</h2>
@@ -99,6 +100,7 @@
 <div class="scroll"><table>
   <tr><th>Copy Link</th><td>A link to a web page that shows the whole build. Anyone can open it, with or without the app.</td></tr>
   <tr><th>Open Link</th><td>Opens that page, so you can see what others will.</td></tr>
+  <tr><th>Copy Long Link</th><td>The same page, with everything in the link itself. It can be over a thousand characters long.</td></tr>
   <tr><th>Copy Share Code</th><td>The build as text, for another Elite Tracker user to import.</td></tr>
 </table></div>
 <figure>
@@ -106,7 +108,7 @@
   <figcaption>What the link shows.</figcaption>
 </figure>
 <p>To open a build somebody sent you, copy the link or code and select <strong>Import Build</strong>. The button on the web page works as well, once you have chosen <strong>Open Links Here</strong> at the top of the view, or ticked <strong>Open Links From Websites</strong> in <strong>Settings</strong>.</p>
-<div class="note">The whole build is in the link itself. Nothing is uploaded, and your commander name isn’t in it. The name you gave the ship is.</div>
+<div class="note">Your commander name isn’t in a link, but the name you gave the ship is. <strong>Copy Link</strong> keeps the build on our server, so that the link is short, and anyone with the link can see it. If you would rather not send it, use <strong>Copy Long Link</strong> or <strong>Copy Share Code</strong>, which have the whole build in them.</div>
 
 <h2>Materials and engineers</h2>
 <figure>
@@ -119,6 +121,58 @@
 </figure>
 <p>Select an engineer to see what it takes to unlock them, how to reach the next rank, and what they work on. The ones you haven’t unlocked are faded, but you can still select them. You can sort the list by access level, name or distance, and the arrow next to it turns the order around. The search box also finds modules, so “thruster” lists everyone who works on thrusters. The foot engineers have the same list.</p>
 
+<h2 id="tech-brokers">Tech brokers</h2>
+<p>The <strong>Tech Brokers</strong> tab lists everything technology brokers offer, what it costs, and whether you already have it.</p>
+<figure>
+  <a href="../../img/e-brokers.png"><img src="../../img/e-brokers.png" width="1920" height="1000" alt="The Tech Brokers tab, with the Guardian Power Distributor selected" loading="lazy"></a>
+  <figcaption>Everything they offer on the left. What the chosen one takes, and where to get it, on the right.</figcaption>
+</figure>
+<div class="scroll"><table>
+  <tr><th>Unlock</th><td>You pay once, and can then buy it at outfitting as often as you like.</td></tr>
+  <tr><th>Purchase</th><td>It comes already engineered, and you pay the full price for each one. The list shows how many times you have bought it.</td></tr>
+  <tr><th>Unlocked</th><td>Your journals show you unlocking it, or you own or have bought one, so it must be unlocked.</td></tr>
+  <tr><th>Not recorded</th><td>Nothing in your journals shows it. If you unlocked it before your oldest journal, tick <strong>I have this unlocked</strong>.</td></tr>
+</table></div>
+
+<h3>Where to buy the commodities</h3>
+<p>Some items need commodities as well as materials. Select <strong>Find Sellers</strong>, and the app asks <a href="https://spansh.co.uk">Spansh</a> who sells them and works out the shortest trip from you to a seller and then a broker.</p>
+<figure>
+  <a href="../../img/e-sellers.png"><img src="../../img/e-sellers.png" width="925" height="445" alt="A trip to buy heatsink interlinks and take them to a broker, with the other sellers below" loading="lazy"></a>
+  <figcaption>The nearest broker isn’t always the best one, as you have to go shopping first.</figcaption>
+</figure>
+<ul>
+  <li>Anything already in your ship or on your carrier is left out of the trip.</li>
+  <li>Sellers without a large pad are marked, and the date is when somebody last saw the stock.</li>
+  <li>If no station near your nearest broker sells it, fleet carriers that have had it in the last 30 days are listed too. They can move or sell out, so they are never part of the trip.</li>
+</ul>
+<div class="note">Finding sellers sends the position of the system you are in to Spansh, but not your commander name.</div>
+
+<h3>Add them to your wishlist</h3>
+<p>Select <strong>Add To Wishlist</strong>, or type the name in the search box on the <strong>Ship Wishlist</strong> tab. Materials for these are added to the ones for your engineering, and commodities are listed under them.</p>
+<figure>
+  <a href="../../img/e-wish-brokers.png"><img src="../../img/e-wish-brokers.png" width="910" height="140" alt="Two tech broker unlocks in the ship wishlist" loading="lazy"></a>
+  <figcaption>Where to Get It opens the item on the Tech Brokers tab.</figcaption>
+</figure>
+
+<h2 id="guardian-sites">Guardian sites</h2>
+<p>Guardian technology needs blueprints and parts from Guardian sites. Choose what you are looking for on the <strong>Guardian Sites</strong> tab, and it lists where to go, with the nearest first.</p>
+<figure>
+  <a href="../../img/e-sites.png"><img src="../../img/e-sites.png" width="1920" height="1000" alt="The Guardian Sites tab, with the steps for getting a module blueprint and a map of the site" loading="lazy"></a>
+  <figcaption>The recommended site is always at the top. What you still need is circled on the map.</figcaption>
+</figure>
+<div class="scroll"><table>
+  <tr><th>Module and weapon blueprints</th><td>Each site gives one kind, so these are separate lists.</td></tr>
+  <tr><th>Vessel blueprints</th><td>For the Guardian fighters. These sites need an ancient key, and the nearest place to get one is shown.</td></tr>
+  <tr><th>Ancient keys</th><td>From Guardian beacons, which are in space.</td></tr>
+  <tr><th>Power cells, conduits and components</th><td>The parts you shoot out of panels and scoop up.</td></tr>
+  <tr><th>Obelisk data</th><td>From scanning the obelisks that glow.</td></tr>
+</table></div>
+<ul>
+  <li><strong>What to do</strong> gives the steps for that kind of site.</li>
+  <li><strong>Needed for your wishlists</strong> adds up the Guardian parts for everything on your ship wishlists.</li>
+  <li>Use the tick boxes above the map to choose what it shows. There are maps for the two layouts that most people go to.</li>
+</ul>
+
 <h2>Suits and weapons</h2>
 <figure>
   <a href="../../img/e-foot.png"><img src="../../img/e-foot.png" width="1920" height="1000" alt="The Foot Wishlist tab" loading="lazy"></a>
@@ -128,6 +182,8 @@
 
 <h2>Credit</h2>
 <p>Ship and module data is from <a href="https://edsy.org">EDSY</a> by taleden.</p>
+<p>The Guardian sites were found by Canonn Research and many commanders. The advice, and what is marked on the maps, is from the <a href="https://wiki.antixenoinitiative.com/en/guardianunlocks">Anti-Xeno Initiative</a>, whose guide has a video as well.</p>
+<p class="small">Still stuck? Ask on <a href="https://discord.gg/PsJm8YkFsr">our Discord</a>.</p>
 </main>
 <footer>
   <p>The screenshots use a made-up commander with made-up missions, stations and factions.</p>
