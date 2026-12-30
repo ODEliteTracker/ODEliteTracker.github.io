@@ -16,6 +16,11 @@
   const keyOf = name => name.toLowerCase().replace(/[^a-z0-9]/g, "");
   const NAMES = Object.fromEntries(ALL.map(x => [keyOf(x), x]));
 
+  // Firewalls can block a domain for being new, and the browser doesn't say why it wasn't reached
+  const BLOCKED = `A firewall, ad blocker or VPN may be blocking it. If you use one, allow ${new URL(API).host}`;
+  // Browsers from before 2022 don't have it
+  const within = seconds => AbortSignal.timeout?.(seconds * 1000);
+
   const $ = id => document.getElementById(id);
   const count = (n, one, many) => `${n.toLocaleString("en")} ${n === 1 ? one : many}`;
   const make = (tag, text, name) => {
@@ -255,14 +260,15 @@
     isSending = true;
     refresh();
     $("sent").textContent = "Sending";
-    let text = "It couldn’t be sent just now. What you filled in is kept here, so try again in a few minutes.", isSent = false;
+    let text = `The server couldn’t be reached. ${BLOCKED}, then try again. What you filled in is kept here.`, isSent = false;
     try {
       const sites = Object.entries(planet.sites).map(([site, x]) => ({ site: Number(site), ...x }));
       // As text, or browsers ask the server for permission first
-      const reply = await fetch(API, { method: "POST", body: JSON.stringify({ id: planet.id, scan: planet.scan, signals: planet.signals, sites, name: $("sender").value }), credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(30000) });
+      const reply = await fetch(API, { method: "POST", body: JSON.stringify({ id: planet.id, scan: planet.scan, signals: planet.signals, sites, name: $("sender").value }), credentials: "omit", referrerPolicy: "no-referrer", signal: within(30) });
       isSent = reply.ok;
       if (reply.status === 429) text = "That is a lot of planets, thank you! Wait an hour, then send the rest. They are kept here.";
-      else if (reply.status === 400) text = `It wasn’t accepted. The server says: ${(await reply.json()).error}.`;
+      else if (!isSent) text = `The server had a problem (error ${reply.status}). What you filled in is kept here, so try again in a few minutes.`;
+      if (reply.status === 400) text = `It wasn’t accepted. The server says: ${(await reply.json()).error}.`;
     } catch { /* Not reached */ }
     isSending = false;
     if (isSent) {
@@ -304,8 +310,10 @@
   const total = groups => `${count(groups.reduce((sum, x) => sum + x.planets, 0), "planet", "planets")}, ${count(groups.reduce((sum, x) => sum + x.sites, 0), "location", "locations")}`;
 
   async function showResults() {
+    let isReached = false;
     try {
-      const reply = await fetch(API, { credentials: "omit", cache: "no-cache", signal: AbortSignal.timeout(15000) });
+      const reply = await fetch(API, { credentials: "omit", cache: "no-cache", signal: within(15) });
+      isReached = true;
       if (!reply.ok) throw new Error(reply.status);
       const results = await reply.json(), unfinished = results.unfinished ? ` Another ${count(results.unfinished, "planet has", "planets have")} some locations still to fill in.` : "";
       $("summary").textContent = results.planets ? `From ${count(results.planets, "planet", "planets")} with every location filled in.${unfinished} With only a few planets of a type, the chances can be a long way out.` : `No planets are finished yet, so yours could be the first.${unfinished}`;
@@ -322,7 +330,7 @@
         return made;
       }));
     } catch {
-      $("summary").textContent = "The results can’t be loaded at the moment. Try again in a few minutes.";
+      $("summary").textContent = isReached ? "The results can’t be loaded at the moment. Try again in a few minutes." : `The results can’t be loaded, as the server couldn’t be reached. ${BLOCKED}.`;
     }
   }
 
