@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://api.warmedxmints.co.uk https://raw.githubusercontent.com https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Help find out which ores are in the mining locations of planets in Elite Dangerous.">
+<meta property="og:title" content="Research - OD Elite Tracker">
+<meta property="og:description" content="Help find out which ores are in the mining locations of planets in Elite Dangerous.">
+<title>Research - OD Elite Tracker</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a class="home" href="../index.html"><img src="../img/logo.png" alt="">OD Elite Tracker</a>
+    <a href="../guide/getting-started/index.html">Getting started</a>
+    <a href="../index.html#guides">Guides</a>
+    <a href="../translations/index.html">Translations</a>
+    <a href="../research/index.html" aria-current="page">Research</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" data-download>Download</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker">GitHub</a>
+    <a href="https://discord.gg/PsJm8YkFsr">Discord</a>
+  </nav>
+</header>
+<main>
+<h1>What’s in the mining locations?</h1>
+<p class="lead">Planets have mining locations for the Rhino, and the game only shows what is in one when you target it. If enough of us write that down, we can work out which planets are worth a trip for each ore.</p>
+<p>You need a planet with mining locations that you have mapped, and a few minutes. You don’t have to land.</p>
+
+<h2 id="planet">1. Choose the planet</h2>
+<p>Choose the journal file from when you scanned it. It is read on your computer, and only the planet’s scan and signals are sent, which don’t say who you are.</p>
+<div class="actions">
+  <label class="file">Choose journal files<input id="files" type="file" accept=".log" multiple></label>
+</div>
+<p class="small">They are in <code>%USERPROFILE%\Saved Games\Frontier Developments\Elite Dangerous</code>. Paste that into the file window’s address bar, and pick the newest one if you scanned the planet today.</p>
+<details>
+  <summary>Or paste the two events</summary>
+  <div class="form">
+    <label for="paste">The planet’s <code>Scan</code> event, and its <code>FSSBodySignals</code> or <code>SAASignalsFound</code> event</label>
+    <textarea id="paste" rows="6" spellcheck="false" autocomplete="off"></textarea>
+  </div>
+</details>
+<p id="found" role="status"></p>
+<div id="choice" class="form" hidden>
+  <label for="planets">Planet</label>
+  <select id="planets"></select>
+</div>
+<noscript><p>This page needs JavaScript.</p></noscript>
+
+<div id="fill" hidden>
+<h2 id="locations">2. Fill in the locations</h2>
+<p id="about"></p>
+<p>In the game, target each mining location in the Navigation panel. What is in it shows at the bottom left of the cockpit.</p>
+<div class="note"><strong>Please do all of them, not only the good ones.</strong> A planet only counts in the results when every location has been filled in, by you or with others. Leave out any you didn’t look at.</div>
+<p id="progress" role="status"></p>
+<ol id="sites" class="sites"></ol>
+
+<h2 id="send-in">3. Send it</h2>
+<div class="form">
+  <label for="sender">Your commander name, if you would like credit (optional)</label>
+  <input id="sender" type="text" maxlength="40" autocomplete="off">
+  <button id="send" type="button">Send</button>
+</div>
+<p class="small">Your name is sent with the planet, and we may list it with everyone else who helped. This browser remembers it for next time, and keeps what you fill in until you send it, so you can close the page and come back.</p>
+</div>
+<p id="sent" role="status"></p>
+
+<h2 id="results">Results so far</h2>
+<p id="summary" role="status">Loading</p>
+<div id="tables"></div>
+<p class="small">The ores to choose from for each type of planet are those listed in <a href="https://edrhinomining.pages.dev/">CMDR Dunn Actual’s Rhino mining guide</a>.</p>
+</main>
+<dialog id="picker" aria-labelledby="picker-title">
+  <form method="dialog">
+    <h2 id="picker-title"></h2>
+    <div id="ores" class="ores"></div>
+    <details id="more">
+      <summary>It has something else</summary>
+      <div id="others" class="ores"></div>
+      <label for="other">Not listed at all? Type its name</label>
+      <input id="other" type="text" maxlength="60" autocomplete="off">
+    </details>
+    <div class="buttons">
+      <button id="next" value="next" class="main">Next location</button>
+      <button id="done" value="done">Done</button>
+      <button id="same" type="button"></button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+  </form>
+</dialog>
+<footer>
+  <p>OD Elite Tracker is not affiliated with Frontier Developments, the developers of Elite Dangerous.</p>
+  <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
+</footer>
+<script src="../js/download.js"></script>
+<script src="../js/stats.js"></script>
+<script src="research.js"></script>
+</body>
+</html>
