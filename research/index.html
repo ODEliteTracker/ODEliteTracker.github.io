@@ -34,11 +34,17 @@
 <div class="actions">
   <label class="file">Choose journal files<input id="files" type="file" accept=".log" multiple></label>
 </div>
-<p class="small">They are in <code>%USERPROFILE%\Saved Games\Frontier Developments\Elite Dangerous</code>. Paste that into the file window’s address bar, and pick the newest one if you scanned the planet today.</p>
+<p class="small">In OD Elite Tracker, <strong>Journal Logs</strong> under Quick Folders in the <a href="../guide/tools/index.html">Tools</a> view opens their folder, and you can drag files from there onto the button. Without the app, they are in <code>%USERPROFILE%\Saved Games\Frontier Developments\Elite Dangerous</code>. Pick the newest one if you scanned the planet today.</p>
 <details>
-  <summary>Or paste the two events</summary>
+  <summary>Or copy the two events from OD Elite Tracker</summary>
+  <ol>
+    <li>Open the <a href="../guide/history/index.html">History</a> view and type the planet’s name in the <strong>Search</strong> box. If you scanned it a while ago, select <strong>Load Older</strong> until it shows.</li>
+    <li>To shorten the list, open <strong>Events</strong> and tick only <strong>Scan</strong>, <strong>FSS Body Signals</strong> and <strong>SAA Signals Found</strong>.</li>
+    <li>Right-click the planet’s <strong>Scan</strong>, select <strong>Copy Journal JSON To Clipboard</strong>, and paste it into the box below.</li>
+    <li>Do the same with its <strong>FSS Body Signals</strong> or <strong>SAA Signals Found</strong>, and paste that below the first.</li>
+  </ol>
   <div class="form">
-    <label for="paste">The planet’s <code>Scan</code> event, and its <code>FSSBodySignals</code> or <code>SAASignalsFound</code> event</label>
+    <label for="paste">The planet’s Scan, and its FSS Body Signals or SAA Signals Found</label>
     <textarea id="paste" rows="6" spellcheck="false" autocomplete="off"></textarea>
   </div>
 </details>

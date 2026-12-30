@@ -103,7 +103,7 @@
     if (ready.length) return list(ready[ready.length - 1]);
     const halves = keys.map(x => planets.get(x));
     $("found").textContent = halves.length > 1 && halves.some(x => x.scan) && halves.some(x => x.signals) ? "Those events are for different planets."
-      : halves.length ? halves[0].scan ? `That is the scan of ${nameOf(halves[0])}. Now add its FSSBodySignals or SAASignalsFound event below it.` : `Those are the signals of ${nameOf(halves[0])}. Now add its Scan event below them.`
+      : halves.length ? halves[0].scan ? `That is the scan of ${nameOf(halves[0])}. Now add its FSS Body Signals or SAA Signals Found below it.` : `Those are the signals of ${nameOf(halves[0])}. Now add its Scan below them.`
       : events.length ? "Neither event is for a planet that you can land on with mining locations." : "That isn’t a whole event. Each one starts with { and ends with }.";
   });
 
@@ -271,6 +271,7 @@
       planets.delete(planet.key);
       save();
       if (current === planet) current = null;
+      $("paste").value = "";
       list();
       showResults();
     } else if (current) refresh();
