@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="How to install OD Elite Tracker for Elite Dangerous on Linux and the Steam Deck, with a script that does it for you.">
+<meta property="og:title" content="Linux and Steam Deck - OD Elite Tracker">
+<meta property="og:description" content="How to install OD Elite Tracker for Elite Dangerous on Linux and the Steam Deck, with a script that does it for you.">
+<title>Linux and Steam Deck - OD Elite Tracker</title>
+<link rel="icon" href="../../img/logo.png">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a class="home" href="../../index.html"><img src="../../img/logo.png" alt="">OD Elite Tracker</a>
+    <a href="../../guide/getting-started/index.html">Getting started</a>
+    <a href="../../index.html#guides" aria-current="page">Guides</a>
+    <a href="../../translations/index.html">Translations</a>
+    <a href="../../research/index.html">Research</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" data-download>Download</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker">GitHub</a>
+    <a href="https://discord.gg/PsJm8YkFsr">Discord</a>
+  </nav>
+</header>
+<main>
+<h1>Linux and Steam Deck</h1>
+<p class="lead">There is no Linux version, but the app runs through Proton or Wine, as the game does. This script installs it for you.</p>
+<div class="actions">
+  <a class="main" href="install_od_tracker.sh" download>Download the install script</a>
+</div>
+<p>It gets the newest self-contained version from GitHub, checks the download, puts it next to Elite and adds it to your applications menu. Run it again to update.</p>
+
+<h2 id="install">Install it</h2>
+<ol>
+  <li><strong>Start Elite once through Steam</strong>, so that its folder exists.</li>
+  <li><strong>Get Protontricks.</strong> It is what starts the app in Elite’s folder.
+    <ul>
+      <li><strong>Debian, Ubuntu and Mint:</strong> the script does it for you in step 4.</li>
+      <li><strong>Steam Deck:</strong> install it from Discover.</li>
+      <li><strong>Others:</strong> use your package manager or Flathub. On Arch, install Winetricks too.</li>
+    </ul>
+  </li>
+  <li><strong>Open a terminal</strong> in the folder where you saved the script.</li>
+  <li><strong>On Debian, Ubuntu or Mint,</strong> run this first:
+<pre>bash install_od_tracker.sh --setup-debian</pre></li>
+  <li><strong>Install the app:</strong>
+<pre>bash install_od_tracker.sh</pre></li>
+</ol>
+<p>Then search for <strong>OD Elite Tracker</strong> in your apps. The rest is the same as on Windows, so carry on from <a href="../getting-started/index.html">Getting started</a>.</p>
+<div class="note">Run the script as yourself, not with sudo. It asks for your password if it needs it.</div>
+
+<h2 id="update">Update it</h2>
+<p>Close the app and run the script again. If you used <strong>--wine</strong>, <strong>--prefix</strong>, <strong>--steam-separate</strong> or <strong>--journals</strong> the first time, use the same ones again so that it finds the app. Everything else only has to be done once.</p>
+<p>The last two versions are kept in <strong>drive_c/ODEliteTracker/backups</strong>, inside the prefix.</p>
+
+<h2 id="problems-now">Known problems in version 2.2.0</h2>
+<p>Both are fixed for the version after it.</p>
+<ul>
+  <li><strong>Clicking in lists or typing may do nothing.</strong></li>
+  <li><strong>The 3D boxel map can be black,</strong> even with the extra file for it installed.</li>
+</ul>
+
+<h2 id="extras">Fixes and extras</h2>
+<p>Add these after the name of the script, such as <strong>bash install_od_tracker.sh --add-to-desktop</strong>. You can use more than one at a time.</p>
+<div class="scroll"><table>
+  <tr><th>--add-to-desktop</th><td>Puts an icon on the desktop that starts Elite, waits for it, and then starts the app.</td></tr>
+  <tr><th>--steam-software-rendering</th><td>For a window that is blank or flickers. It draws the app’s window without the graphics card.</td></tr>
+  <tr><th>--install-corefonts</th><td>For missing or odd-looking text. It installs the standard Windows fonts.</td></tr>
+  <tr><th>--install-d3dcompiler</th><td>Installs a DirectX file that the 3D boxel map may need.</td></tr>
+</table></div>
+<div class="note"><strong>--steam-software-rendering doesn’t affect Elite.</strong> The setting is only for apps made with WPF, as this one is. The game draws with DirectX and doesn’t use it.</div>
+
+<h2 id="all">All the other options</h2>
+<p>A prefix is the pretend Windows drive that Steam or Wine makes for a program. Elite’s ends in <strong>compatdata/359320/pfx</strong>.</p>
+<div class="scroll"><table>
+  <tr><th>--prefix PATH</th><td>The prefix to install into. You only need it if the script finds none for Elite, or more than one.</td></tr>
+  <tr><th>--wine</th><td>Uses plain Wine in a prefix of its own, away from Elite. It can’t be used with --prefix or the fixes and extras above.</td></tr>
+  <tr><th>--journals PATH</th><td>Only with --wine. Elite’s journal folder, if the script doesn’t find it by itself.</td></tr>
+  <tr><th>--existing-release PATH</th><td>Which one to update, if the script finds more than one.</td></tr>
+  <tr><th>--launch-together</th><td>Starts Elite and the app when it has finished. Not with --wine or --steam-separate.</td></tr>
+  <tr><th>--no-applications-shortcut</th><td>Doesn’t add it to the applications menu.</td></tr>
+  <tr><th>--add-to-applications</th><td>It is added to the menu anyway. This stops with an error if that fails, instead of a warning.</td></tr>
+  <tr><th>--steam-separate</th><td>Installs into the prefix of a non-Steam shortcut that you have already started once. Give that prefix with --prefix. The app may have trouble finding your journals this way.</td></tr>
+  <tr><th>--tracker-app-id ID</th><td>That shortcut’s number, if you use --steam-separate with --install-corefonts or --install-d3dcompiler.</td></tr>
+  <tr><th>--setup-debian</th><td>Installs Protontricks on Debian, Ubuntu and similar. Use it by itself.</td></tr>
+  <tr><th>--help</th><td>Shows a list of the options.</td></tr>
+</table></div>
+<h3>Examples</h3>
+<pre>bash install_od_tracker.sh --add-to-desktop --install-corefonts
+
+bash install_od_tracker.sh --prefix "/mnt/games/SteamLibrary/steamapps/compatdata/359320/pfx"
+
+bash install_od_tracker.sh --wine --journals "/path/to/Saved Games/Frontier Developments/Elite Dangerous"</pre>
+
+<h2 id="messages">If it stops with a message</h2>
+<div class="scroll"><table>
+  <tr><th>No initialized Steam prefix found</th><td>Start Elite once through Steam, or use --prefix.</td></tr>
+  <tr><th>Multiple Elite Dangerous prefixes found</th><td>Pick one from the list it shows, and give it with --prefix.</td></tr>
+  <tr><th>OD Elite Tracker is running</th><td>Close the app and run the script again.</td></tr>
+  <tr><th>Not added to the applications menu</th><td>The app is installed, but Protontricks is probably missing. Install it and run the script again.</td></tr>
+  <tr><th>Installation failed; check Protontricks output</th><td>The app is installed, and only the extra failed. Close Elite and try it again. Then run the script once without that option, so that the app is added to your menu.</td></tr>
+  <tr><th>Journal folder not uniquely detected</th><td>Use --journals, or <strong>Change Logs Folder</strong> in the app’s Settings.</td></tr>
+  <tr><th>Refusing to overwrite an unmanaged file</th><td>There is a file with that name that the script didn’t make. Move or rename it, and run the script again.</td></tr>
+</table></div>
+<p class="small">Still stuck? Ask on <a href="https://discord.gg/PsJm8YkFsr">our Discord</a>.</p>
+</main>
+<footer>
+  <p>The screenshots use a made-up commander with made-up missions, stations and factions.</p>
+  <p>OD Elite Tracker is not affiliated with Frontier Developments, the developers of Elite Dangerous.</p>
+  <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
+</footer>
+<script src="../../js/download.js"></script>
+<script src="../../js/stats.js"></script>
+</body>
+</html>
