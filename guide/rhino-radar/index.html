@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://raw.githubusercontent.com https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="How to use the Rhino Radar in OD Elite Tracker to space out your mining rigs, watch your cargo and fuel, and save good spots, in Elite Dangerous.">
+<meta property="og:title" content="Rhino Radar guide - OD Elite Tracker">
+<meta property="og:description" content="How to use the Rhino Radar in OD Elite Tracker to space out your mining rigs, watch your cargo and fuel, and save good spots, in Elite Dangerous.">
+<title>Rhino Radar guide - OD Elite Tracker</title>
+<link rel="icon" href="../../img/logo.png">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Site">
+    <a class="home" href="../../index.html"><img src="../../img/logo.png" alt="">OD Elite Tracker</a>
+    <a href="../../guide/getting-started/index.html">Getting started</a>
+    <a href="../../index.html#guides" aria-current="page">Guides</a>
+    <a href="../../translations/index.html">Translations</a>
+    <a href="../../research/index.html">Research</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker/releases/latest" data-download>Download</a>
+    <a href="https://github.com/WarmedxMints/ODEliteTracker">GitHub</a>
+    <a href="https://discord.gg/PsJm8YkFsr">Discord</a>
+  </nav>
+</header>
+<main>
+<h1>Rhino Radar</h1>
+<p class="lead">A map of your mining rigs on a planet, so you can see where the next one fits, find them all again and keep an eye on your cargo and fuel.</p>
+<p>It is a tab in the <strong>Mining</strong> view, and an overlay to use over the game. For mining in rings, see <a href="../mining/index.html">Mining</a>.</p>
+<figure>
+  <a href="../../img/n-rhino.png"><img src="../../img/n-rhino.png" width="1920" height="1000" alt="The Rhino Radar tab, with four rigs out and the Rhino in the middle"></a>
+  <figcaption>Four rigs out. You are in the middle, facing up, with the landing site at the bottom.</figcaption>
+</figure>
+
+<h2>Try this first</h2>
+<ol>
+  <li><strong>Drop the Rhino</strong> from your ship. The radar marks that spot as your landing site.</li>
+  <li><strong>Stop where you want a rig</strong> and put the handbrake on.</li>
+  <li><strong>Deploy the rig</strong> in the game, then press its number in the app. It can be a little later, as the app remembers where you put the handbrake on.</li>
+  <li><strong>Drive on until the small ring behind you is clear of the circles,</strong> and deploy the next one.</li>
+  <li><strong>Press the number again</strong> when you have picked the rig up.</li>
+</ol>
+<div class="note">The game doesn’t tell apps where your rigs are, or when you deploy or collect one. The radar shows what you have told it.</div>
+
+<h2 id="radar">What the radar shows</h2>
+<p>Rigs have to be about 75 m apart. The small ring behind you is where the next one will land, and the distance in the top left is from there to the nearest rig.</p>
+<div class="scroll"><table>
+  <tr><th>Green</th><td>Far enough away.</td></tr>
+  <tr><th>Amber</th><td>Right at the limit. It may still work.</td></tr>
+  <tr><th>Red</th><td>Too close.</td></tr>
+  <tr><th>Blue</th><td>A rig that belongs to another Rhino.</td></tr>
+  <tr><th>Ring with a cross</th><td>Your landing site, where you dropped the Rhino.</td></tr>
+  <tr><th>Diamond</th><td>Another Rhino, SRV or Nomad you left parked.</td></tr>
+</table></div>
+<p>The number at the bottom right is how far it is to the edge. <strong>Show Degrees</strong> puts 0, 90, 180 and 270 around the radar in place of N, E, S and W.</p>
+
+<h2 id="keys">Mark rigs while you drive</h2>
+<p>Under <strong>Controls</strong>, select a box and press a key or a controller button. You can also hold one and press another to use the two together. A right click clears it.</p>
+<div class="scroll"><table>
+  <tr><th>1 to 6</th><td>Marks that rig, or removes it if it is already marked.</td></tr>
+  <tr><th>Next free rig</th><td>Marks the next one, so a single button does for all six.</td></tr>
+  <tr><th>Undo</th><td>Puts back the last rig you removed.</td></tr>
+  <tr><th>Mark rigs automatically</th><td>Set your mining <strong>Fire Group</strong> and <strong>Fire Button</strong>, and a rig is marked when you fire with the handbrake on. It can’t tell if the game refused, so press the number to put it right.</td></tr>
+  <tr><th>Clear a rig when I pick up its ore</th><td>Only for when you always collect your rigs. If you empty them and leave them mining, keep this off.</td></tr>
+</table></div>
+<div class="note">The game gets these keys too, so choose ones it doesn’t use. They only work while you are driving the Rhino.</div>
+
+<h2 id="overlay">Over the game</h2>
+<figure>
+  <a href="../../img/o-rhino.png"><img src="../../img/o-rhino.png" width="350" height="480" alt="The Rhino Radar overlay, with the radar, cargo, fuel and six rig buttons" loading="lazy"></a>
+  <figcaption>The overlay. Turn off Show Buttons if you use keys.</figcaption>
+</figure>
+<p>The button at the top right of <strong>Rigs</strong> opens it. It is hidden when you aren’t near a planet, unless your mouse is over it. The <a href="../overlays/index.html">Overlays guide</a> covers moving it and letting your mouse through to the game.</p>
+
+<h2 id="supplies">Cargo and fuel</h2>
+<p>These are shown below the radar, with a row for each Rhino you have out. A dimmed row is one you have left, as it was when you got out.</p>
+<div class="scroll"><table>
+  <tr><th>Cargo</th><td>Turns amber when there is less than 12 t of room, which is one full rig, and red when it is full.</td></tr>
+  <tr><th>Fuel</th><td>Turns amber at 50% and red at 25%.</td></tr>
+  <tr><th>Time in brackets</th><td>Roughly how long the fuel will last the way you are driving. It appears after about 20 seconds, and starts again after you refuel.</td></tr>
+</table></div>
+<p>Making fuel in the game’s synthesis menu fills the tank. Premium fuel lasts about three times as long as the normal kind, and the time allows for it.</p>
+
+<h3 id="warnings">Warnings</h3>
+<p>The app can show a card, play a sound, or both:</p>
+<ul>
+  <li><strong>About 4 km from a rig.</strong> Rigs can be lost at about 5 km.</li>
+  <li><strong>At 25% and 10% fuel.</strong> If it runs out, you lose the Rhino, its rigs and its cargo, so make more fuel early.</li>
+</ul>
+<p>Choose which under <strong>When I get too far from a rig or low on fuel</strong>. For the cards, <strong>Rhino Warnings</strong> has to be on in <strong>Notification Settings</strong> too.</p>
+
+<h2 id="drop">Dropping the Rhino</h2>
+<p>When your ship is below 500 m, the radar shows your height and says <strong>Go lower</strong>, <strong>Go higher</strong> or <strong>Ready to drop</strong>. The best height is from about 7 to 27 m.</p>
+<p>If it says <strong>Open or close a panel</strong>, the height is out of date. The game can be slow to write it down, and opening any panel makes it do so at once.</p>
+
+<h2 id="several">More than one Rhino</h2>
+<p>Each has six rigs of its own, and the second one’s are numbered from 7, as in the game. The buttons and keys are always for the one you are in.</p>
+
+<h2 id="maps">Save a good spot</h2>
+<figure>
+  <a href="../../img/n-maps.png"><img src="../../img/n-maps.png" width="410" height="393" alt="The Saved Maps card, with four rigs saved for a mining location" loading="lazy"></a>
+  <figcaption>A saved map, with the closest two rigs 79.9 m apart.</figcaption>
+</figure>
+<ol>
+  <li><strong>Check Location and Ore.</strong> They are filled in when the game says what they are. Add a name if you like.</li>
+  <li><strong>Select Save These Rigs.</strong></li>
+  <li><strong>Next time, tick Show on Radar.</strong> The places for the rigs appear as dashed rings with numbers.</li>
+</ol>
+<div class="scroll"><table>
+  <tr><th>Open in Compass</th><td>Points the <a href="../compass-radar/index.html">compass</a> at the landing site, to fly back to it.</td></tr>
+  <tr><th>Copy Code</th><td>Copies the map to send to a friend, who puts it in <strong>Paste a code</strong>.</td></tr>
+  <tr><th>Copy System</th><td>Copies the system name for the galaxy map.</td></tr>
+  <tr><th>Set Here</th><td>Moves the landing site to where you are now.</td></tr>
+</table></div>
+<div class="note">A code has the system, planet and exact position in it, so anyone you send it to can find your spot.</div>
+<p>The landing site is cleared when you leave the planet, unless you chose it with <strong>Set Here</strong>. Saved maps keep theirs.</p>
+
+<h2 id="research">Help find out what is where</h2>
+<p>The <a href="../../research/index.html">Research</a> page collects what players find in planets’ mining locations, to work out which planets are best for each ore.</p>
+<p class="small">Still stuck? Ask on <a href="https://discord.gg/PsJm8YkFsr">our Discord</a>.</p>
+</main>
+<footer>
+  <p>The screenshots use a made-up commander with made-up missions, stations and factions.</p>
+  <p>OD Elite Tracker is not affiliated with Frontier Developments, the developers of Elite Dangerous.</p>
+  <p>Elite, Elite Dangerous and Frontier are trademarks of Frontier Developments plc. All other trademarks belong to their owners.</p>
+</footer>
+<script src="../../js/download.js"></script>
+<script src="../../js/stats.js"></script>
+</body>
+</html>
